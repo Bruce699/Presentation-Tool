@@ -1,0 +1,384 @@
+.problem-comparison {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--problem-gap);
+  width: 100%;
+  height: 100%;
+  color: #191d20;
+  transform-origin: top center;
+}
+
+.problem-comparison__badge {
+  display: grid;
+  place-items: center;
+  width: var(--problem-button-size);
+  aspect-ratio: 1;
+  border: 2px solid rgb(255 255 255 / 95%);
+  border-radius: 50%;
+  background: linear-gradient(155deg,
+    rgb(219 224 228 / var(--problem-glass-opacity)),
+    rgb(250 251 252 / var(--problem-glass-opacity)));
+  background-clip: padding-box;
+  backdrop-filter: blur(var(--problem-glass-blur));
+  box-shadow: var(--problem-shadow);
+}
+
+.problem-comparison svg {
+  display: block;
+  width: var(--problem-icon-size);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.problem-comparison__sign svg {
+  overflow: visible;
+}
+
+@font-face {
+  font-family: 'TWK Lausanne';
+  src: url('./TWKLausanne-500.otf') format('opentype');
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
+.problem-transcripts {
+  position: absolute;
+  top: var(--text-top);
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  grid-template-columns: repeat(2, var(--column-width));
+  column-gap: var(--column-gap);
+}
+
+.problem-transcripts,
+.problem-navigation-quote {
+  color: var(--text-color);
+  font: 500 var(--text-size) / var(--text-leading) 'TWK Lausanne', 'Helvetica Neue', sans-serif;
+  letter-spacing: var(--text-tracking);
+}
+
+.problem-transcripts p {
+  margin: 0;
+}
+
+.problem-transcripts .problem-transcripts__extra {
+  margin-top: 0.95em;
+}
+
+.problem-transcripts__word {
+  position: relative;
+  display: inline-block;
+}
+
+.problem-transcripts__pending {
+  visibility: hidden;
+}
+
+.problem-transcripts__spoken {
+  animation: spoken-word-appear var(--speech-fade) ease-out both;
+}
+
+.problem-transcripts__spoken::after {
+  position: absolute;
+  inset: 0;
+  content: attr(data-word);
+  color: transparent;
+  background: var(--speech-blue);
+  background-clip: text;
+  animation: spoken-word-settle var(--speech-color-settle) ease-out both;
+  animation-delay: inherit;
+}
+
+@keyframes spoken-word-appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes spoken-word-settle {
+  0%, 20% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.problem-transcripts__cursor {
+  position: relative;
+  display: inline-block;
+  width: 0;
+  height: 0;
+}
+
+.problem-transcripts__cursor::after {
+  position: absolute;
+  inset-inline-start: 0.035em;
+  bottom: -0.13em;
+  width: 2px;
+  height: 0.92em;
+  border-radius: 1px;
+  background: currentColor;
+  content: '';
+  animation: typing-cursor-blink 0.95s steps(1) infinite;
+}
+
+@keyframes typing-cursor-blink {
+  50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .problem-transcripts__cursor::after { animation: none; }
+}
+
+.problem-sticker {
+  position: absolute;
+  z-index: 1;
+  translate: -50% -50%;
+  transform: rotate(var(--sticker-angle));
+  pointer-events: none;
+}
+
+.problem-sticker svg {
+  display: block;
+  width: 100%;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  overflow: visible;
+  filter: drop-shadow(0 7px 3px rgb(70 24 32 / 15%))
+    drop-shadow(0 15px 15px rgb(70 24 32 / 20%));
+}
+
+.problem-sticker--pop {
+  /* Apply the zero frame during the delay, including on a direct slide load. */
+  animation: problem-sticker-pop 320ms cubic-bezier(0.5, 0, 0, 1) var(--sticker-delay) both;
+}
+
+@keyframes problem-sticker-pop {
+  0% { opacity: 0; transform: translateY(14px) rotate(var(--sticker-start-angle)) scale(0); }
+  35% { opacity: 1; }
+  57% { transform: translateY(-4px) rotate(var(--sticker-overshoot-angle)) scale(1.14); }
+  78% { transform: rotate(var(--sticker-angle)) scale(0.96); }
+  100% { opacity: 1; transform: rotate(var(--sticker-angle)) scale(1); }
+}
+
+@keyframes problem-sticker-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .problem-sticker--pop {
+    animation-name: problem-sticker-fade;
+    animation-duration: 100ms;
+  }
+}
+
+.problem-circled-number {
+  display: grid;
+  height: 100%;
+  place-items: center;
+  color: #191d20;
+}
+
+.problem-circled-number svg {
+  width: 420px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.problem-handwritten-question {
+  display: grid;
+  height: 100%;
+  place-items: center;
+}
+
+.problem-handwritten-question h1 {
+  margin: 0;
+  color: #191d20;
+}
+
+.problem-handwritten-question svg {
+  display: block;
+  width: 1050px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 5.5px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.problem-circled-title svg {
+  width: 980px;
+}
+
+.problem-kit-titles {
+  display: flex;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.problem-kit-titles .problem-circled-title svg {
+  width: 820px;
+}
+
+.problem-circled-number__dot {
+  fill: currentColor;
+  stroke: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .problem-circled-number--draw .problem-circled-number__ring {
+    stroke-dasharray: 1;
+    animation: problem-draw-circle 500ms cubic-bezier(0.5, 0, 0, 1) both;
+  }
+
+  .problem-circled-number--draw .problem-circled-number__dot {
+    animation: problem-add-dot 45ms ease-out 455ms both;
+  }
+}
+
+@keyframes problem-draw-circle {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes problem-add-dot {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .problem-circled-number--pop .problem-circled-number__glyph {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: problem-number-pop 290ms cubic-bezier(0.5, 0, 0, 1) both;
+  }
+
+  .problem-circled-number--pop .problem-circled-number__ring { animation-delay: 160ms; }
+  .problem-circled-number--pop .problem-circled-number__dot { animation-delay: 615ms; }
+}
+
+@keyframes problem-number-pop {
+  0% { opacity: 0; transform: scale(0); }
+  55% { opacity: 1; transform: scale(1.1); }
+  78% { opacity: 1; transform: scale(0.97); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.problem-navigation-quote-slide {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  height: 100%;
+  place-items: center;
+}
+
+.problem-navigation-quote {
+  position: relative;
+  z-index: 1;
+  width: 660px;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.problem-navigation-quote__highlight {
+  position: relative;
+  display: inline-block;
+}
+
+.problem-navigation-quote__ending {
+  white-space: nowrap;
+}
+
+.problem-navigation-quote mark {
+  display: inline-block;
+  padding: 0.04em 0.15em;
+  border-radius: 0.16em;
+  background: #ffb36d;
+  color: #392b21;
+  white-space: nowrap;
+}
+
+.problem-navigation-quote .problem-navigation-quote__movement {
+  background: #ded1ff;
+  color: #382751;
+}
+
+.problem-navigation-doodle {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #ff203c;
+  stroke-width: 10px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .problem-navigation-doodle--draw path {
+    stroke-dasharray: 1 2;
+    animation: problem-navigation-draw-stroke 400ms cubic-bezier(0.5, 0, 0, 1) both;
+  }
+
+  .problem-navigation-doodle--draw path:nth-child(2) {
+    animation-duration: 500ms;
+    animation-delay: 400ms;
+  }
+
+  .problem-navigation-doodle--draw path:nth-child(3) {
+    animation-duration: 155ms;
+    animation-delay: 900ms;
+  }
+}
+
+@keyframes problem-navigation-draw-stroke {
+  from { opacity: 0; stroke-dashoffset: 1; }
+  8% { opacity: 1; }
+  to { opacity: 1; stroke-dashoffset: 0; }
+}
+
+.problem-magic-wand-slide {
+  position: absolute;
+  inset: 0;
+}
+
+.problem-magic-wand-slide[data-recording] {
+  cursor: none;
+}
+
+.problem-magic-wand {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.problem-magic-wand-recording {
+  position: absolute;
+  left: 50%;
+  bottom: 46px;
+  transform: translateX(-50%);
+  padding: 10px 17px;
+  border-radius: 999px;
+  background: #fff;
+  color: #382751;
+  font: 500 19px / 1.2 'TWK Lausanne', 'Helvetica Neue', sans-serif;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.problem-magic-wand-recording span {
+  margin-inline: 0.25em;
+  color: #9900fc;
+}

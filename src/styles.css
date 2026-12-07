@@ -1,0 +1,294 @@
+:root {
+  --page: #f2f2f4;
+  --ink: #1d1d1f;
+  --ink-2: rgba(29, 29, 31, 0.45);
+  --accent: #0a84ff;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #fff;
+  user-select: none;
+}
+
+/* ---- Library ---- */
+
+/* A pure white page with nothing on it but the presentations, six to a row. */
+.library {
+  position: fixed;
+  inset: 0;
+  overflow-y: auto;
+  background: #fff;
+  padding: 72px 72px 96px;
+}
+
+.library-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  column-gap: 28px;
+  row-gap: 36px;
+  align-items: start;
+}
+
+.library-thumb {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--page);
+  cursor: pointer;
+}
+
+/* Hovering a thumbnail lifts it slightly (scale and timing come from the Card pull panel). */
+.library-thumb:not(.library-new) {
+  transition: transform 260ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.library-thumb:not(.library-new):hover {
+  transform: scale(1.05);
+}
+
+.library-thumb:focus-visible {
+  outline: none;
+}
+
+.library-new {
+  display: grid;
+  place-items: center;
+  background: #fff;
+  color: rgba(0, 0, 0, 0.28);
+  transition: color 0.2s ease;
+}
+
+.library-new:hover {
+  color: rgba(0, 0, 0, 0.5);
+}
+
+.library-name {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  padding: 0 4px;
+  font: inherit;
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 500;
+  color: #5d6163;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Click a name to rename it. */
+div.library-name {
+  cursor: text;
+}
+
+.library-name-input {
+  border: 0;
+  outline: none;
+  background: none;
+  user-select: text;
+}
+
+.library-name-input::placeholder {
+  color: rgba(0, 0, 0, 0.28);
+}
+
+.library-context-menu {
+  position: fixed;
+  z-index: 2;
+  width: 176px;
+  padding: 5px;
+  border: 1px solid #e4e4e9;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 8px 26px rgb(29 29 31 / 14%);
+}
+
+.library-context-menu button {
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #bd282e;
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.library-context-menu button:hover,
+.library-context-menu button:focus-visible {
+  background: #f8e9ea;
+  outline: none;
+}
+
+.library-delete-dialog {
+  width: min(360px, calc(100vw - 32px));
+  padding: 22px;
+  border: 1px solid #e4e4e9;
+  border-radius: 16px;
+  color: var(--ink);
+  box-shadow: 0 16px 44px rgb(29 29 31 / 16%);
+}
+
+.library-delete-dialog::backdrop { background: rgb(29 29 31 / 20%); }
+.library-delete-dialog h2 { margin: 0; font-size: 19px; }
+.library-delete-dialog p { margin: 10px 0 0; font-size: 14px; color: #5d6163; }
+
+.library-delete-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.library-delete-actions button {
+  padding: 7px 13px;
+  border: 0;
+  border-radius: 7px;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.library-delete-actions button:last-child { background: #bd282e; color: #fff; }
+.library-delete-actions button:disabled { opacity: 0.6; cursor: wait; }
+
+/* ---- Player ---- */
+
+/* The open presentation, over the library. Zooming to and from a tile moves, scales and clips this layer. */
+.player-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: var(--page);
+  transform-origin: 0 0;
+}
+
+/* ---- Stage ---- */
+
+.viewport {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+.stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform-origin: 50% 50%;
+}
+
+/* Not clipped: when the window is wider or taller than 16:9, zoomed content carries on into the
+   margins around the slide (same colour) instead of being cut at its edge. The window clips it. */
+.stage-surface {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: var(--page);
+}
+
+/* No will-change here: a permanently promoted layer keeps the resolution it was first drawn at,
+   so zoomed-in content (or a window resized after load) turns soft. Motion promotes it while animating. */
+.scene {
+  position: absolute;
+  inset: 0;
+}
+
+/* ---- Scene navigator ---- */
+
+.navigator {
+  position: fixed;
+  left: 50%;
+  translate: -50% 0;
+  max-width: calc(100vw - 40px);
+  z-index: 100;
+}
+
+.navigator-strip {
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.navigator-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.navigator-item {
+  flex: none;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.navigator-item:hover {
+  transform: translateY(-1px);
+}
+
+.navigator-item:focus-visible {
+  outline: none;
+}
+
+/* Scene number, quiet enough to ignore until you look for it. */
+.navigator-number {
+  position: absolute;
+  line-height: 1;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+  color: rgba(29, 29, 31, 0.28);
+  pointer-events: none;
+  transition: color 0.25s ease;
+}
+
+.navigator-item:hover .navigator-number {
+  color: rgba(29, 29, 31, 0.45);
+}
+
+.navigator-number.active {
+  color: rgba(29, 29, 31, 0.55);
+}
+
+.player-next {
+  position: absolute;
+  right: 88px;
+  bottom: 88px;
+  padding: 15px 35px;
+  border: 0;
+  border-radius: 999px;
+  color: #142019;
+  background: #f8f5ed;
+  font: inherit;
+  font-size: 32px;
+  cursor: pointer;
+}
+
+.player-next:focus-visible {
+  outline: 4px solid #f8f5ed;
+  outline-offset: 6px;
+}
