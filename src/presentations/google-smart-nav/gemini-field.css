@@ -1,0 +1,144 @@
+.profile-pair :is(.profile-signature, .profile-plus) {
+  transition: opacity calc(320ms / 1.5) ease-out;
+}
+
+.profile-pair[data-cleared="true"] :is(.profile-signature, .profile-plus) {
+  opacity: 0;
+  transition-duration: 120ms;
+}
+
+.profile-pair[data-compact="true"] .profile-person:first-child {
+  transform: translateX(calc(var(--portrait-x) + var(--portrait-shift))) scale(.75);
+}
+
+.profile-pair[data-compact="true"] .profile-person:last-child {
+  transform: translateX(calc(var(--portrait-x) - var(--portrait-shift))) scale(.75);
+}
+
+.gemini-field {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: opacity .42s ease-out;
+  mask-image: radial-gradient(ellipse 45% 40% at center,
+    #000 35%, rgb(0 0 0 / 88%) 55%, rgb(0 0 0 / 52%) 78%,
+    rgb(0 0 0 / 20%) 100%, rgb(0 0 0 / 5%) 142%);
+}
+
+.gemini-field > svg[viewBox] {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  margin: -24px;
+  overflow: visible;
+  --wave: 3.2s ease-in-out calc(780ms + var(--glint)) infinite;
+  animation: gather-symbol .78s var(--slide-ease) var(--arrival) both,
+             gemini-pulse var(--wave);
+}
+
+@keyframes gather-symbol {
+  from { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(.38); }
+  72% { opacity: 1; }
+  to { opacity: 1; transform: translate(0, 0) scale(1); }
+}
+
+.gemini-glint {
+  opacity: 0;
+  animation: gemini-glint var(--wave);
+}
+
+@keyframes gemini-pulse {
+  0%, 33%, 100% { scale: 1; }
+  13.5% { scale: 1.15; }
+}
+
+@keyframes gemini-glint {
+  0%, 33%, 100% { opacity: 0; }
+  10.5%, 16.5% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gemini-field > svg[viewBox], .gemini-glint { animation: none; }
+  .gemini-glint { opacity: .65; }
+  .profile-pair[data-compact="true"] .profile-person { transition: none; }
+}
+.profile-pair {
+  /* Half the 216px center spacing, less the inward shift, plus half a scaled portrait. */
+  --portrait-x: 0px;
+  --portrait-shift: 49.6px;
+  --portrait-edge: calc(108px - var(--portrait-shift) + 48px);
+}
+
+
+.profile-pair[data-team-layout="true"] {
+  --portrait-x: -233px;
+  --team-gap: 40px;
+}
+
+.profile-pair[data-team-layout="true"] .gemini-field {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .42s ease-out, visibility 0s .42s;
+}
+
+.project-teams {
+  --arrow-speed: 1.5;
+  --arrow-start: 420ms;
+  --arrow-end: calc(var(--arrow-start) + 425ms / var(--arrow-speed));
+  position: absolute;
+  left: calc(50% + var(--portrait-x) + var(--portrait-edge) + var(--team-gap));
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: var(--team-gap);
+  white-space: nowrap;
+  text-align: left;
+  color: #17181b;
+  font: 500 48px/58px 'Google Sans', sans-serif;
+  letter-spacing: -.024em;
+}
+
+.project-teams svg {
+  display: block;
+  width: 120px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 3.6;
+}
+
+.project-teams path {
+  stroke-dasharray: 1;
+  animation: profile-ink calc(280ms / var(--arrow-speed)) ease-in-out var(--arrow-start) both;
+}
+
+.project-teams path + path {
+  animation-duration: calc(90ms / var(--arrow-speed));
+  animation-delay: calc(var(--arrow-start) + 260ms / var(--arrow-speed));
+}
+
+.project-teams path:last-child { animation-delay: calc(var(--arrow-end) - 90ms / var(--arrow-speed)); }
+
+.project-teams ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.project-teams li {
+  background: var(--store-title-gradient);
+  background-clip: text;
+  color: transparent;
+  animation: reveal-team .54s var(--intro-ease) both;
+}
+
+@keyframes reveal-team {
+  from { opacity: 0; filter: blur(6px); transform: translateY(22px); }
+  to { opacity: 1; filter: none; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-teams path, .project-teams li { animation: none; }
+}

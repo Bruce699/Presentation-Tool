@@ -36,5 +36,6 @@ export interface Presentation {
   slug: string
   title: string
   showNextButton?: boolean
+  fullBleed?: boolean
   scenes: SceneDef[]
 }

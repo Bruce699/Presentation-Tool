@@ -90,7 +90,7 @@ export function Player({ presentation, chrome = true }: { presentation: Presenta
   // A new presentation has no scenes yet: just its empty canvas.
   if (!def) {
     return (
-      <Stage>
+      <Stage fullBleed={presentation.fullBleed}>
         <div className="stage-surface" />
       </Stage>
     )
@@ -101,7 +101,7 @@ export function Player({ presentation, chrome = true }: { presentation: Presenta
 
   return (
     <>
-      <Stage>
+      <Stage fullBleed={presentation.fullBleed}>
         <div className="stage-surface">
           {/* LayoutGroup lets elements with a shared layoutId morph between scenes. */}
           <LayoutGroup>

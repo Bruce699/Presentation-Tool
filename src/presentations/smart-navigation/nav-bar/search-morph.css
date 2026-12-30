@@ -1,0 +1,211 @@
+.search-morph-stage {
+  position: relative;
+  width: 100%;
+  height: var(--search-normal-height, var(--dn-bar-height));
+}
+.search-morph-frame {
+  position: relative;
+  width: 100%;
+  height: var(--search-normal-height, var(--dn-bar-height));
+  margin-inline: auto;
+  border-radius: var(--dn-bar-corner-radius);
+  transition:
+    width var(--search-restore-bar-duration) var(--search-restore-bar-ease) var(--search-restore-bar-delay),
+    height var(--search-restore-bar-duration) var(--search-restore-bar-ease) var(--search-restore-bar-delay);
+}
+.search-morph-stage.is-active .search-morph-frame { overflow: hidden; }
+.search-morph-stage.is-search-open .search-morph-frame {
+  width: var(--search-bar-width);
+  min-width: min(100%, 280px);
+  height: var(--dn-bar-height);
+  transition:
+    width var(--search-bar-duration) var(--search-bar-ease) var(--search-bar-delay),
+    height var(--search-bar-duration) var(--search-bar-ease) var(--search-bar-delay);
+}
+.search-morph-surface {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--dn-color-bar);
+  border: var(--dn-bar-border-width) solid var(--dn-color-border);
+  box-shadow: var(--dn-bar-shadow);
+  opacity: var(--dn-bar-opacity);
+  backdrop-filter: blur(var(--dn-effect-backdrop-blur));
+  pointer-events: none;
+}
+.search-morph-navigation {
+  position: relative;
+  width: var(--search-normal-width, 100%);
+  opacity: 1;
+  filter: blur(0);
+  transition:
+    filter var(--search-restore-content-blur-duration) var(--search-restore-content-blur-ease) var(--search-restore-content-blur-delay),
+    opacity var(--search-restore-content-fade-duration) var(--search-restore-content-fade-ease) var(--search-restore-content-fade-delay);
+}
+.app .search-morph-navigation > .smart-bar {
+  background: transparent;
+  box-shadow: none;
+  border-color: transparent;
+  backdrop-filter: none;
+}
+.is-search-open .search-morph-navigation {
+  filter: blur(var(--search-content-blur-amount));
+  opacity: 0;
+  transition:
+    filter var(--search-content-blur-duration) var(--search-content-blur-ease) var(--search-content-blur-delay),
+    opacity var(--search-content-fade-duration) var(--search-content-fade-ease) var(--search-content-fade-delay);
+}
+.is-active .search-morph-navigation { pointer-events: none; }
+.is-active .search-morph-navigation > .smart-bar > .brand-button,
+.is-active .search-morph-navigation .utility-search .utility-button { visibility: hidden; }
+.search-morph-layer {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.is-active .search-morph-layer { visibility: visible; }
+.is-search-open .search-morph-layer { pointer-events: auto; }
+.app .search-morph-brand {
+  position: absolute;
+  left: var(--search-origin-brand-left, var(--dn-bar-padding-x));
+  top: var(--search-origin-brand-y, 50%);
+  width: var(--search-origin-brand-width, var(--dn-icon-logo-size));
+  height: var(--search-origin-brand-height, var(--dn-icon-logo-size));
+  transform: translateY(-50%);
+  display: grid;
+  margin: 0;
+  transition:
+    left var(--search-restore-icon-move-duration) var(--search-restore-icon-move-ease) var(--search-restore-icon-move-delay),
+    top var(--search-restore-icon-move-duration) var(--search-restore-icon-move-ease) var(--search-restore-icon-move-delay);
+}
+.app .search-morph-icon {
+  position: absolute;
+  right: var(--search-origin-icon-right, var(--dn-bar-padding-x));
+  top: var(--search-origin-icon-y, 50%);
+  width: var(--search-origin-icon-width, var(--dn-icon-touch-target));
+  height: var(--search-origin-icon-height, var(--dn-icon-touch-target));
+  min-width: 0;
+  margin: 0;
+  transform: translateY(-50%);
+  color: var(--dn-color-icons);
+  transition:
+    right var(--search-restore-icon-move-duration) var(--search-restore-icon-move-ease) var(--search-restore-icon-move-delay),
+    top var(--search-restore-icon-move-duration) var(--search-restore-icon-move-ease) var(--search-restore-icon-move-delay);
+}
+.search-morph-icon > .store-icon { font-size: var(--dn-icon-search-size); }
+.app .is-search-open .search-morph-brand {
+  left: var(--dn-bar-padding-x);
+  top: 50%;
+  transition:
+    left var(--search-icon-move-duration) var(--search-icon-move-ease) var(--search-icon-move-delay),
+    top var(--search-icon-move-duration) var(--search-icon-move-ease) var(--search-icon-move-delay);
+}
+.app .is-search-open .search-morph-icon {
+  right: var(--dn-bar-padding-x);
+  top: 50%;
+  transition:
+    right var(--search-icon-move-duration) var(--search-icon-move-ease) var(--search-icon-move-delay),
+    top var(--search-icon-move-duration) var(--search-icon-move-ease) var(--search-icon-move-delay);
+}
+.search-morph-form { position: absolute; inset: 0; pointer-events: none; }
+.search-morph-field {
+  position: absolute;
+  left: calc(var(--dn-bar-padding-x) + var(--dn-icon-logo-size) + var(--dn-space-logo-gap));
+  right: calc(var(--dn-bar-padding-x) + var(--search-origin-icon-width, var(--dn-icon-touch-target)) + 8px);
+  top: 50%;
+  height: var(--dn-line-height);
+  transform: translateY(-50%);
+  font-family: var(--nav-font);
+  font-size: var(--dn-font-size);
+  line-height: var(--dn-line-height);
+  font-weight: var(--dn-font-weight);
+  letter-spacing: var(--dn-letter-spacing);
+  opacity: 0;
+  filter: blur(var(--search-restore-prompt-blur-amount));
+  pointer-events: auto;
+  transition:
+    filter var(--search-restore-prompt-blur-duration) var(--search-restore-prompt-blur-ease) var(--search-restore-prompt-blur-delay),
+    opacity var(--search-restore-prompt-fade-duration) var(--search-restore-prompt-fade-ease) var(--search-restore-prompt-fade-delay);
+}
+.is-search-open .search-morph-field {
+  opacity: 1;
+  filter: blur(0);
+  transition:
+    filter var(--search-prompt-blur-duration) var(--search-prompt-blur-ease) var(--search-prompt-blur-delay),
+    opacity var(--search-prompt-fade-duration) var(--search-prompt-fade-ease) var(--search-prompt-fade-delay);
+}
+.search-morph-stage:not(.is-active) .search-morph-field {
+  filter: blur(var(--search-prompt-blur-amount));
+}
+.app .search-morph-field input {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--dn-color-text);
+  caret-color: var(--dn-color-gemini-blue);
+  font: inherit;
+  letter-spacing: inherit;
+  font-variation-settings: inherit;
+}
+.search-morph-prompt {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: max-content;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  color: transparent;
+  background-image: linear-gradient(90deg,
+    var(--search-prompt-gradient-settled-color) 0% 20%,
+    var(--dn-color-gemini-deep-blue) 29%,
+    var(--dn-color-gemini-blue) 40% 60%,
+    var(--dn-color-gemini-mid-blue) 68%,
+    var(--dn-color-gemini-pale-blue) 75%,
+    var(--dn-color-gemini-white) 80% 100%);
+  background-size: 500% 100%;
+  background-position: 100% 0;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.search-morph-prompt[hidden] { display: none; }
+.is-active .search-morph-prompt {
+  animation-name: searchPromptGradient, var(--search-prompt-gradient-settle-animation);
+  animation-duration: var(--search-prompt-gradient-duration), var(--search-prompt-gradient-fade-to-gray);
+  animation-timing-function: var(--search-prompt-gradient-ease), var(--search-prompt-gradient-ease);
+  animation-delay: var(--search-prompt-gradient-delay), var(--search-prompt-gradient-settle-delay);
+  animation-fill-mode: both, forwards;
+}
+@keyframes searchPromptGradient {
+  from { background-position: 100% 0; }
+  to { background-position: 50% 0; }
+}
+@keyframes searchPromptToGray {
+  from { background-position: 50% 0; }
+  to { background-position: 0% 0; }
+}
+@container (max-width: 1199px) {
+  .search-morph-field { font-size: var(--dn-compact-size); line-height: var(--dn-compact-line); height: var(--dn-compact-line); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .search-morph-frame,
+  .search-morph-navigation,
+  .app .search-morph-brand,
+  .app .search-morph-icon,
+  .search-morph-field { transition-duration: 0s !important; transition-delay: 0s !important; }
+  .search-morph-prompt {
+    animation: none !important;
+    background: none;
+    color: var(--search-prompt-resting-color);
+    -webkit-text-fill-color: currentColor;
+  }
+}

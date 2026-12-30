@@ -9,7 +9,7 @@ function fitScale() {
   return Math.min(window.innerWidth / STAGE_W, window.innerHeight / STAGE_H)
 }
 
-export function Stage({ children }: { children: ReactNode }) {
+export function Stage({ children, fullBleed }: { children: ReactNode; fullBleed?: boolean }) {
   const [scale, setScale] = useState(fitScale)
 
   useEffect(() => {
@@ -23,8 +23,10 @@ export function Stage({ children }: { children: ReactNode }) {
       <div
         className="stage"
         style={{
-          width: STAGE_W,
-          height: STAGE_H,
+          ...{ '--screen-px': `${1 / scale}px` },
+          // Keep the design scale but extend every scene through the viewport margins.
+          width: fullBleed ? `calc(100vw / ${scale} + 2px)` : STAGE_W,
+          height: fullBleed ? `calc(100vh / ${scale} + 2px)` : STAGE_H,
           transform: `translate(-50%, -50%) scale(${scale})`,
         }}
       >

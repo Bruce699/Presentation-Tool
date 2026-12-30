@@ -11,6 +11,7 @@
   "dependencies": {
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
+    "dialkit": "2.0.2",
     "figma-squircle": "^1.1.0",
     "motion": "^14.6.0",
     "react": "^19.3.1",

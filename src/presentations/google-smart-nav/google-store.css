@@ -1,0 +1,58 @@
+.store-cover {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.store-mark,
+.store-charm {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.store-slice {
+  position: relative;
+  flex: none;
+  height: 132px;
+  overflow: hidden;
+}
+
+.store-slice img {
+  position: absolute;
+  top: calc(-883 * 132px / 474);
+  width: calc(3840 * 132px / 474);
+  max-width: none;
+  height: auto;
+}
+
+.store-inset {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.store-o {
+  position: absolute;
+  display: flex;
+}
+
+.store-o,
+.store-charm {
+  transform-origin: 50% 50.5%;
+}
+
+.store-cover, .smart-nav-photo {
+  --store-title-gradient: linear-gradient(
+    to bottom,
+    #000000, #020202, #050505, #0b0b0b, #131313, #1d1d1d,
+    #2a2a2a, #3a3a3a, #4b4b4b, #5f5f5f, #747474
+  );
+}
+
+.store-lettering {
+  mask-repeat: no-repeat;
+  background: var(--store-title-gradient);
+}

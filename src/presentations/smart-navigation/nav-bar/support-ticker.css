@@ -1,0 +1,91 @@
+.app .support-button:has(.support-ticker) { width: 100%; }
+.app .support-ticker {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  height: min(
+    calc(max(var(--dn-line-height, 24px), var(--dn-icon-support-size, 24px)) + 8px),
+    max(24px, calc(var(--dn-bar-height, 60px) - var(--dn-bar-padding-y, 6px) * 2))
+  );
+  overflow: hidden;
+  contain: paint;
+  isolation: isolate;
+}
+.app .support-ticker-row {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: center;
+  gap: var(--dn-space-support-gap, 8px);
+  height: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+.app .support-ticker-row .support-text {
+  min-width: 0;
+  flex: 0 1 auto;
+}
+.app .support-button .support-ticker-row .ticker-icon {
+  animation: none;
+}
+.app .support-ticker-row.is-entering {
+  animation: supportRollIn var(--dn-roll-duration, 500ms) cubic-bezier(.2, .7, .2, 1) both;
+}
+.app .support-button .support-ticker-row.is-entering .ticker-icon {
+  animation:
+    blurReveal var(--dn-blur-duration, 800ms) ease-out var(--dn-blur-delay, 0ms) both,
+    supportIconIn var(--dn-gradient-duration, 800ms) ease-out var(--dn-gradient-delay, 0ms) both;
+}
+.app .support-ticker-row.is-exiting {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  pointer-events: none;
+  animation: supportRollOut var(--dn-roll-duration, 500ms) cubic-bezier(.4, 0, .4, 1) both;
+}
+.app .support-ticker-row.is-exiting .reveal-label {
+  animation: none;
+  background: none;
+  color: var(--dn-color-text);
+  -webkit-text-fill-color: currentColor;
+  opacity: 1;
+  filter: none;
+}
+.app .support-button .support-ticker-row.is-exiting .ticker-icon {
+  animation: none;
+  color: var(--dn-color-gemini-blue);
+}
+@keyframes supportIconIn {
+  from { color: var(--dn-color-gemini-white); }
+  30% { color: var(--dn-color-gemini-pale-blue); }
+  to { color: var(--dn-color-gemini-blue); }
+}
+@keyframes supportRollIn {
+  from { transform: translateY(14px); opacity: 0; }
+  35% { opacity: .8; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes supportRollOut {
+  from { transform: translateY(0); opacity: 1; filter: blur(0); }
+  55% { transform: translateY(-8px); opacity: 0; filter: blur(4px); }
+  to { transform: translateY(-14px); opacity: 0; filter: blur(5px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app .support-ticker-row.is-entering {
+    animation: none !important;
+    animation-delay: 0s !important;
+    transform: none;
+    opacity: 1;
+    filter: none;
+  }
+  .app .support-ticker-row.is-exiting { display: none; }
+  .app .support-button .support-ticker-row.is-entering .ticker-icon {
+    animation: none !important;
+    color: var(--dn-color-gemini-blue);
+    opacity: 1;
+    filter: none;
+  }
+}

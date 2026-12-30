@@ -1,0 +1,83 @@
+/* Only the light and blur move; label boxes stay in their final positions. */
+.app .reveal-label {
+  display: inline-block;
+  --reveal-stagger: calc(var(--reveal-index, 0) * var(--dn-stagger));
+  --blur-start: calc(var(--reveal-stagger) + var(--dn-blur-delay));
+  --gradient-start: calc(var(--reveal-stagger) + var(--dn-gradient-delay));
+}
+.app .reveal-blue {
+  color: transparent;
+  background-image: linear-gradient(90deg,
+    var(--dn-color-text) 0% 20%,
+    var(--dn-color-gemini-deep-blue) 29%,
+    var(--dn-color-gemini-blue) 40% 60%,
+    var(--dn-color-gemini-mid-blue) 68%,
+    var(--dn-color-gemini-pale-blue) 75%,
+    var(--dn-color-gemini-white) 80% 100%);
+  background-size: 500% 100%;
+  background-repeat: no-repeat;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation:
+    blurReveal var(--dn-blur-duration) ease-out var(--blur-start) both,
+    whiteToBlue var(--dn-gradient-duration) ease-out var(--gradient-start) both,
+    blueToInk var(--dn-settle-duration) ease-in-out calc(var(--gradient-start) + var(--dn-gradient-duration) + var(--dn-blue-duration)) forwards;
+}
+.app .reveal-ink {
+  color: var(--dn-color-text);
+  animation: blurReveal var(--dn-blur-duration) ease-out var(--blur-start) both;
+}
+.app .support-button .morph-icon {
+  color: var(--dn-color-gemini-blue);
+}
+.app .support-button .support-chevron { color: var(--dn-color-text); }
+.app .support-button .support-ticker-row.is-entering .support-chevron {
+  animation:
+    blurReveal var(--dn-blur-duration) ease-out var(--dn-blur-delay) both,
+    chevronToBlue var(--dn-gradient-duration) ease-out var(--dn-gradient-delay) both,
+    chevronToInk var(--dn-settle-duration) ease-in-out calc(var(--dn-gradient-delay) + var(--dn-gradient-duration) + var(--dn-blue-duration)) forwards;
+}
+.app .support-button .support-ticker-row.is-exiting .support-chevron {
+  animation: none;
+  color: var(--dn-color-text);
+}
+@keyframes chevronToBlue {
+  from { color: var(--dn-color-gemini-white); }
+  30% { color: var(--dn-color-gemini-pale-blue); }
+  to { color: var(--dn-color-gemini-blue); }
+}
+@keyframes chevronToInk {
+  from { color: var(--dn-color-gemini-blue); }
+  to { color: var(--dn-color-text); }
+}
+@keyframes whiteToBlue {
+  from { background-position: 100% 0; }
+  to { background-position: 50% 0; }
+}
+@keyframes blueToInk {
+  from { background-position: 50% 0; }
+  to { background-position: 0% 0; }
+}
+@keyframes blurReveal {
+  from { opacity: 0; filter: blur(5px); }
+  18% { opacity: .55; }
+  to { opacity: 1; filter: blur(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app .support-button .support-ticker-row.is-entering .support-chevron {
+    animation: none !important;
+    color: var(--dn-color-text);
+    opacity: 1;
+    filter: none;
+  }
+  .app .reveal-label {
+    animation: none !important;
+    animation-delay: 0s !important;
+    background: none;
+    color: var(--dn-color-text);
+    -webkit-text-fill-color: currentColor;
+    opacity: 1;
+    filter: none;
+  }
+}

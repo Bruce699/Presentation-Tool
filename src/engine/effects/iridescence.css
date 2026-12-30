@@ -1,0 +1,55 @@
+:where(.iridescent) {
+  position: relative;
+  isolation: isolate;
+}
+
+.iridescence {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  user-select: none;
+}
+
+.iridescence[data-surface="glass"]::before,
+.iridescence:not(:has(> canvas[data-ready]))::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.iridescence[data-surface="glass"]::before {
+  background: linear-gradient(176deg, rgb(237 240 250 / .92), rgb(249 251 254 / .91));
+  box-shadow: 0 10px 24px rgb(33 27 60 / .07), inset 0 1px 1px #fff,
+    inset 0 -3px 7px rgb(73 72 100 / .045), inset 0 0 0 1px rgb(255 255 255 / .72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.iridescence > canvas {
+  position: absolute;
+  display: block;
+  inset: calc(-1 * var(--glass-pad, 0px));
+  width: calc(100% + 2 * var(--glass-pad, 0px));
+  height: calc(100% + 2 * var(--glass-pad, 0px));
+  max-width: none;
+  opacity: 0;
+}
+
+.iridescence > canvas[data-ready] { opacity: 1; }
+
+/* Static first paint, also used when a GPU context isn't available. */
+.iridescence:not(:has(> canvas[data-ready]))::after {
+  background: radial-gradient(ellipse at 68% 0%, color-mix(in srgb, var(--glass-bloom) calc(23% * var(--glass-intensity)), transparent), transparent 58%);
+  box-shadow: inset -3px 2px 7px color-mix(in srgb, var(--glass-accent) calc(25% * var(--glass-intensity)), transparent),
+    inset 2px -2px 6px color-mix(in srgb, var(--glass-cool) calc(18% * var(--glass-intensity)), transparent),
+    10px 10px 42px color-mix(in srgb, var(--glass-warm) calc(14% * var(--glass-glow)), transparent);
+}
+
+.iridescence[data-gradient]:not(:has(> canvas[data-ready]))::after {
+  background: linear-gradient(var(--glass-angle, 100deg), var(--glass-accent), var(--glass-bloom), var(--glass-cool), var(--glass-warm));
+  opacity: calc(.18 * var(--glass-intensity));
+}
+
+.iridescence[data-gradient="vertical"] { --glass-angle: 180deg; }

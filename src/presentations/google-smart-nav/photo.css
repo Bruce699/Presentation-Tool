@@ -1,0 +1,865 @@
+@font-face {
+  font-family: 'Google Sans';
+  src: url('/fonts/google-sans-variable-latin.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+.smart-nav-photo {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--page);
+  display: grid;
+  place-items: center;
+}
+
+.smart-nav-photo .sf-portrait {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 70% 72%;
+  transition: opacity .8s, filter .8s, transform .8s;
+  transition-timing-function: var(--intro-ease);
+}
+
+.smart-nav-photo:not([data-scene="google-sf"]) .sf-portrait {
+  opacity: 0;
+  filter: blur(16px);
+  transform: scale(1.1);
+}
+
+.smart-nav-photo h1 {
+  position: relative;
+  margin: 0;
+  text-align: center;
+  font: 500 48px/56px 'Google Sans', sans-serif;
+  letter-spacing: -.024em;
+  opacity: 0;
+  filter: blur(8px);
+  transition: opacity .25s, filter .25s;
+}
+
+.smart-nav-photo h1 span {
+  background: linear-gradient(to right, #3267ff, #5389ed 48%, #9987e6);
+  background-clip: text;
+  color: transparent;
+}
+
+.smart-nav-photo .sf-phone {
+  position: absolute;
+  bottom: 0;
+  width: 1024px;
+  opacity: 0;
+  transform: translateY(48px);
+  transition: opacity .25s, transform .4s;
+}
+
+.smart-nav-photo[data-scene="show-up"] h1,
+.smart-nav-photo[data-scene="show-up"] .sf-phone {
+  opacity: 1;
+  filter: none;
+  transform: none;
+  transition-duration: .6s;
+  transition-delay: .2s;
+  transition-timing-function: var(--intro-ease);
+}
+
+/* Play the original photo-to-headline sequence at 1.25×. */
+.smart-nav-photo[data-fast-intro] .sf-portrait {
+  transition-duration: var(--intro-exit);
+}
+
+.smart-nav-photo[data-fast-intro] :is(h1, .sf-phone) {
+  transition-duration: var(--intro-enter);
+  transition-delay: var(--intro-delay);
+}
+
+.smart-nav-photo {
+  --intro-ease: cubic-bezier(.22, 1, .36, 1);
+  --intro-exit: 640ms;
+  --intro-delay: 160ms;
+  --intro-enter: calc(var(--intro-exit) - var(--intro-delay));
+  --tour-exit-motion: var(--intro-exit) var(--intro-ease);
+  --slide-ease: cubic-bezier(.5, 0, 0, 1);
+  --tour-crossfade: opacity .35s var(--slide-ease), filter .48s var(--slide-ease);
+}
+
+.smart-nav-photo[data-scene="store-tour"] h1 {
+  filter: blur(18px);
+  transition: var(--tour-crossfade);
+}
+
+.smart-nav-photo[data-scene="store-tour"] .sf-phone {
+  opacity: 0;
+  filter: blur(18px);
+  transform: translateY(105%);
+  transition: transform .4s var(--slide-ease), opacity .4s var(--slide-ease),
+              filter .4s var(--slide-ease);
+}
+
+.smart-nav-photo .store-tour {
+  position: absolute;
+  z-index: 1;
+  container-type: inline-size;
+  height: 75%;
+  max-width: 96%;
+  aspect-ratio: 8 / 5;
+  overflow: hidden;
+  border-radius: 20px;
+  background: white;
+  background-size: 100% auto;
+  box-shadow: 0 18px 56px #15213914, 0 2px 8px #1521390a;
+  pointer-events: none;
+  opacity: 0;
+  filter: blur(18px);
+  transform: translate3d(0, -16%, 0) scale(.8);
+  transition: opacity .25s var(--slide-ease), filter .3s var(--slide-ease), transform .35s var(--slide-ease);
+}
+
+.smart-nav-photo[data-profiles="true"] .store-tour {
+  filter: blur(10px);
+  transform: translate3d(0, 0, 0) scale(.95);
+  transition: transform var(--tour-exit-motion), opacity var(--tour-exit-motion),
+              filter var(--tour-exit-motion);
+}
+
+.smart-nav-photo[data-scene="store-tour"] .store-tour {
+  /* Smoothed height samples from WWDC23 10194, transit alert at 12:26.
+     A single 1.2% overshoot of the travel, shared by scale and position. */
+  --tour-spring: linear(
+    0, .018, .068, .16, .288, .43, .57, .699, .804, .883,
+    .939, .975, .995, 1.007, 1.012, 1.011, 1.009, 1.006, 1.003, 1.001, 1
+  );
+  pointer-events: auto;
+  opacity: 1;
+  filter: none;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition: var(--tour-crossfade), transform .667s var(--tour-spring);
+}
+
+.store-tour .store-scroll {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  touch-action: pan-y pinch-zoom;
+}
+
+.store-scroll::-webkit-scrollbar { display: none; }
+
+.store-tour .store-page img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Mask the original flat header baked into the scrolling hero and poster. */
+.store-tour .store-page {
+  position: relative;
+  background: white;
+}
+
+.store-tour::before,
+.store-tour .store-page::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 5.7cqw;
+  background: white;
+}
+
+.store-tour .store-header {
+  pointer-events: none;
+  transition: box-shadow .3s ease-in-out;
+  position: absolute;
+  inset: .83333cqw 1.66667% auto;
+  aspect-ratio: 1392 / 60;
+  border-radius: 999px;
+  background: white;
+  color: #191c1d;
+  font: 500 15px 'Google Sans', sans-serif;
+}
+
+.store-tour.is-scrolled .store-header {
+  box-shadow: 0 1px 3px #00000014, 0 4px 8px #00000014;
+}
+
+.store-header > svg { display: block; }
+
+.smart-nav-photo[data-profiles="true"] h1 {
+  transition: none;
+}
+
+.smart-nav-photo .profile-pair {
+  --pen-speed: 1.44;
+  --bruce-start: 320ms;
+  --plus-start: calc(var(--bruce-start) + 900ms / var(--pen-speed) + 100ms);
+  --color-start: calc(var(--plus-start) + 330ms / var(--pen-speed) + 80ms);
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 88px;
+  background: var(--page);
+  visibility: hidden;
+}
+
+/* Swap the backdrop once the Store window fully covers the headline. */
+.smart-nav-photo[data-scene="store-tour"] .profile-pair {
+  visibility: visible;
+  transition: visibility 0s .48s;
+}
+
+.smart-nav-photo[data-profiles="true"] .profile-pair {
+  visibility: visible;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .profile-pair[data-intro="true"] .profile-person:last-child img {
+    animation: chris-color .45s var(--slide-ease) var(--color-start) backwards;
+  }
+}
+
+@keyframes chris-color {
+  from { opacity: .5; filter: grayscale(1); }
+  to { opacity: 1; filter: grayscale(0); }
+}
+
+@font-face {
+  font-family: 'Caveat';
+  src: url('/fonts/caveat.woff2') format('woff2');
+  font-weight: 400;
+}
+
+.profile-person {
+  position: relative;
+  display: flex;
+  --pen-delay: calc(var(--color-start) + 150ms);
+  opacity: 0;
+  filter: blur(10px);
+}
+
+.smart-nav-photo[data-profiles="true"] .profile-person {
+  opacity: 1;
+  filter: none;
+  transition: opacity var(--intro-enter) var(--intro-ease) var(--intro-delay),
+              filter var(--intro-enter) var(--intro-ease) var(--intro-delay),
+              transform .72s var(--slide-ease);
+}
+
+.profile-person:first-child {
+  --pen-delay: var(--bruce-start);
+}
+
+.profile-signature {
+  position: absolute;
+  top: calc(100% + 16px);
+  left: 50%;
+  transform: translateX(-50%);
+  fill: #191c1d;
+  pointer-events: none;
+}
+
+.profile-signature text {
+  font: 400 100px 'Caveat', cursive;
+  font-variant-ligatures: none;
+}
+
+.profile-plus {
+  position: absolute;
+  width: 36px;
+  height: 36px;
+  stroke: #191c1d;
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  fill: none;
+}
+
+.profile-pair[data-intro="true"] :is(.profile-signature, .profile-plus) path {
+  stroke-dasharray: 1;
+  animation: profile-ink calc(160ms / var(--pen-speed)) ease-in-out var(--plus-start) both;
+}
+
+.profile-pair[data-intro="true"] .profile-plus path + path {
+  animation-delay: calc(var(--plus-start) + 170ms / var(--pen-speed));
+}
+
+@keyframes profile-ink {
+  from { opacity: 0; stroke-dashoffset: 1; }
+  2% { opacity: 1; }
+  to { opacity: 1; stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .profile-pair[data-intro="true"] :is(.profile-signature, .profile-plus) path {
+    animation: none;
+  }
+}
+
+.smart-nav-photo:is([data-scene="intent-reprise"], [data-calendar="true"]) .profile-pair {
+  opacity: 0;
+  filter: blur(16px);
+  pointer-events: none;
+  transition: opacity var(--intro-exit) var(--intro-ease),
+              filter var(--intro-exit) var(--intro-ease);
+}
+
+.smart-nav-photo:is([data-scene="intent-reprise"], [data-calendar="true"]) h1 {
+  opacity: 1;
+  filter: none;
+  top: 0;
+  transition-property: opacity, filter, top, transform, color;
+  transition-duration: var(--intro-enter), var(--intro-enter), .7s, .7s, .5s;
+  transition-delay: var(--intro-delay), var(--intro-delay), 0s, 0s, 0s;
+  transition-timing-function: var(--intro-ease), var(--intro-ease), var(--slide-ease), var(--slide-ease), ease;
+}
+
+.smart-nav-photo {
+  /* The full-bleed stage extends one design pixel past each edge. */
+  --column-pad: calc(24 * var(--screen-px, 1px));
+  --column-edge: calc(var(--column-pad) + 1px);
+  --heading-gap: calc(36 * var(--screen-px, 1px));
+  --heading-scale: .75;
+  --compact-heading: calc(112px * var(--heading-scale));
+}
+
+.smart-nav-photo[data-calendar="true"] h1 {
+  transition: top 400ms cubic-bezier(.2, .8, 0, 1), transform 400ms cubic-bezier(.2, .8, 0, 1), color .4s ease;
+  top: calc(-50% + 1px + var(--heading-gap) + var(--compact-heading) / 2);
+  transform: scale(var(--heading-scale));
+}
+
+.smart-nav-photo h1 span {
+  transition: color .5s ease;
+}
+
+.smart-nav-photo[data-calendar="true"] h1 span {
+  color: inherit;
+}
+
+.intent-columns {
+  position: absolute;
+  inset: var(--column-edge);
+  top: calc(1px + var(--compact-heading) + 2 * var(--heading-gap));
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: calc(8 * var(--screen-px, 1px));
+}
+
+.intent-columns > div {
+  position: relative;
+  min-width: 0;
+  container-type: inline-size;
+}
+
+.intent-columns > div::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  clip-path: var(--column-clip);
+  background: white;
+  animation: draw-column .72s var(--slide-ease) backwards;
+  animation-delay: inherit;
+}
+
+.intent-columns > div > span {
+  opacity: .5;
+  --px: var(--screen-px, 1px);
+  position: relative;
+  display: block;
+  text-align: center;
+  font: 700 min(24px, 20cqw)/calc(48 * var(--px)) 'Google Sans', sans-serif;
+  animation: column-label .36s ease-out backwards;
+  animation-delay: inherit;
+}
+
+@keyframes column-label {
+  0%, 40% { opacity: 0; }
+  to { opacity: .5; }
+}
+
+@keyframes draw-column {
+  from { clip-path: var(--column-start); opacity: 0; }
+  40% { opacity: 1; }
+  to { clip-path: var(--column-clip); }
+}
+
+.project-timeline {
+  position: absolute;
+  inset: calc(48 * var(--screen-px, 1px)) 0 0;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: inherit;
+  column-gap: inherit;
+  grid-template-rows: repeat(7, max-content);
+  row-gap: calc(29 * var(--screen-px, 1px));
+  align-content: center;
+  list-style: none;
+}
+
+.project-timeline li {
+  --px: var(--screen-px, 1px);
+  position: relative;
+  align-self: center;
+  margin-inline: min(10px, .5vw);
+}
+
+.project-bar {
+  position: relative;
+  display: grid;
+  align-items: center;
+  box-sizing: border-box;
+  padding: calc(16 * var(--px)) calc(24 * var(--px)) calc(16 * var(--px)) calc(14 * var(--px));
+  color: #fff;
+  clip-path: var(--bar-end);
+  font: 500 26px/1.1 'Google Sans', sans-serif;
+  line-height: max(1.1em, calc(12 * var(--px)));
+  letter-spacing: -.02em;
+  text-align: left;
+  --reveal: .56s var(--slide-ease) backwards;
+  animation: reveal-project var(--reveal);
+  animation-delay: inherit;
+}
+
+.project-bar > span {
+  animation: reveal-label var(--reveal);
+  animation-delay: inherit;
+}
+
+.project-bar::after {
+  content: '';
+  opacity: .65;
+  position: absolute;
+  inset-block: calc(17 * var(--px));
+  right: calc(14 * var(--px));
+  width: calc(3 * var(--px));
+  border-radius: 999px;
+  background: currentColor;
+  animation: lead-project var(--reveal);
+  animation-delay: inherit;
+}
+
+@keyframes lead-project {
+  from { transform: translateX(calc(-1 * var(--bar-travel))); }
+  to { transform: translateX(0); }
+}
+
+@keyframes reveal-label {
+  from { clip-path: inset(0 var(--bar-travel) 0 0); }
+  to { clip-path: inset(0); }
+}
+
+@keyframes reveal-project {
+  from { clip-path: var(--bar-start); opacity: 0; }
+  35% { opacity: 1; }
+  to { clip-path: var(--bar-end); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-bar, .project-bar > span, .project-bar::after { animation: none; }
+}
+
+.project-bar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to bottom right, #ffca00 54%, #ffb7e7 94%);
+  filter: grayscale(1);
+  opacity: 0;
+}
+
+.project-timeline li[data-muted="true"] .project-bar::before {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-bar::before {
+    transition: opacity .4s var(--slide-ease);
+  }
+}
+
+.intent-camera {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  transition: transform .9s cubic-bezier(.42, 0, 0, 1);
+}
+
+.smart-nav-photo[data-zoomed="true"] .intent-camera {
+  transform: var(--navigation-view);
+}
+
+/* Finish any pending reveals without restarting them on the way back. */
+.smart-nav-photo[data-zoomed="true"] .project-bar {
+  --reveal: 0s;
+  animation-delay: 0s;
+}
+
+.project-timeline [data-navigation] {
+  isolation: isolate;
+}
+
+.project-bar[data-sample] {
+  position: absolute;
+  inset: 0;
+  transform-origin: var(--shutter-origin);
+  mix-blend-mode: plus-lighter;
+}
+
+.project-bar[data-sample], .project-bar[data-sample] > span, .project-bar[data-sample]::after {
+  animation: none;
+}
+
+/* The shutter samples already sum to full brightness. Swap in one frame. */
+.project-timeline [data-exposing] > .project-bar:not([data-sample]) { visibility: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  .smart-nav-photo .intent-camera { transition: none; }
+}
+
+.intent-camera :is(.intent-columns > div, .project-timeline li:not([data-navigation])) {
+  transition: opacity .45s ease-out;
+}
+
+.smart-nav-photo[data-zoomed="true"] .intent-camera :is(h1, .intent-columns > div, .project-timeline li:not([data-navigation])) {
+  opacity: 0;
+  transition: opacity .5s ease-in-out;
+}
+
+/* The timeline clip has a fixed width. Let the rounded face expand past it. */
+[data-nav-focus="true"] [data-navigation] .project-bar {
+  clip-path: none;
+}
+
+.navigation-glass {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--bar-radius, calc(16 * var(--px)));
+}
+
+@property --glass-mix {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+.navigation-glass {
+  opacity: 0;
+  z-index: -1;
+  --glass-mix: 0;
+}
+[data-nav-focus="true"] [data-navigation] .project-bar > span { justify-self: start; }
+
+[data-navigation] .project-bar {
+  isolation: isolate;
+  overflow: hidden;
+  background: white;
+  border-radius: var(--bar-radius, calc(16 * var(--px)));
+}
+
+[data-navigation] .project-bar::before {
+  background: var(--nav-fill);
+  opacity: 1;
+  filter: none;
+}
+
+[data-nav-focus="true"] [data-navigation] :is(.project-bar, .navigation-glass) {
+  width: 100%;
+  left: 50%;
+  right: auto;
+  translate: -50% 0;
+}
+
+[data-pill="true"] [data-navigation] :is(.project-bar, .navigation-glass) {
+  width: var(--pill-width, 100%);
+  border-radius: var(--pill-radius, 999px);
+}
+
+[data-pill="true"] .navigation-glass {
+  --glass-mix: 1;
+  opacity: 1;
+}
+
+/* One opaque surface throughout the morph. Retain the CSS face for
+   shutter samples, thumbnail previews and browsers without WebGL. */
+[data-navigation]:not([data-exposing]) .navigation-glass:has(canvas[data-ready]) {
+  opacity: 1;
+}
+[data-navigation][data-exposing] .navigation-glass { visibility: hidden; }
+[data-navigation]:has(canvas[data-ready]) .project-bar:not([data-sample]) {
+  background: transparent;
+}
+[data-navigation]:has(canvas[data-ready]) .project-bar:not([data-sample])::before,
+.navigation-glass .iridescence:has(canvas[data-ready])::before {
+  content: none;
+}
+
+[data-pill="true"] [data-navigation] .project-bar::before {
+  opacity: 0;
+}
+
+[data-pill="true"] [data-navigation] .project-bar > span,
+[data-pill="true"] [data-navigation] .project-bar::after {
+  opacity: 0;
+  filter: blur(calc(5 * var(--px)));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-navigation] :is(.project-bar, .navigation-glass) {
+    transition: border-radius calc(.6s / var(--pill-speed, 1)) var(--slide-ease), width calc(.6s / var(--pill-speed, 1)) var(--slide-ease);
+  }
+  [data-navigation] .navigation-glass {
+    transition: border-radius calc(.6s / var(--pill-speed, 1)) var(--slide-ease), width calc(.6s / var(--pill-speed, 1)) var(--slide-ease), --glass-mix calc(.6s / var(--pill-speed, 1)) var(--slide-ease);
+  }
+  [data-navigation] .navigation-glass:not(:has(canvas[data-ready])) {
+    transition-property: border-radius, width, opacity;
+  }
+  [data-navigation] .project-bar > span {
+    transition: opacity calc(.2s / var(--pill-speed, 1)) ease-out, filter calc(.2s / var(--pill-speed, 1)) ease-out;
+  }
+  [data-pill="true"] [data-navigation] .project-bar > span {
+    filter: blur(calc(14 * var(--px)));
+    transition: filter calc(140ms / var(--pill-speed, 1)) ease-in, opacity calc(140ms / var(--pill-speed, 1)) ease-in;
+  }
+  [data-navigation] .project-bar::before {
+    transition: opacity calc(.6s / var(--pill-speed, 1)) var(--slide-ease);
+  }
+  [data-navigation] .project-bar::after {
+    transition: opacity calc(.35s / var(--pill-speed, 1)) ease-in-out, filter calc(.35s / var(--pill-speed, 1)) ease-in-out;
+  }
+}
+
+/* Reserve the full drawing area immediately. Only the crest moves the tips.
+   Keep the text and trailing stroke anchored until they disappear. */
+[data-pill="true"] [data-navigation]:has(canvas[data-ready]) .navigation-glass {
+  transition-property: border-radius, --glass-mix;
+}
+[data-pill="true"] [data-navigation]:has(canvas[data-ready]) .project-bar {
+  width: 100%;
+}
+
+/* The mesh travels beyond the frame while the camera follows the left cap. */
+[data-pill="true"] .navigation-glass canvas[data-orbit] {
+  inset: 50% auto auto 50%;
+  translate: -50% -50%;
+  width: var(--orbit-width);
+  height: var(--orbit-height);
+}
+
+.landing-items {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  visibility: hidden;
+  pointer-events: none;
+}
+.landing-items .smart-nav-bar {
+  position: absolute;
+  top: -30px;
+  left: 0;
+}
+.landing-items .search-morph-surface { display: none; }
+.landing-items .search-morph-navigation { filter: none; }
+.landing-items :is(.brand-button,.device-link,.more-anchor,.nav-divider,.support-anchor,.utility-anchor,.avatar) {
+  transform-origin: 0 0;
+  transition: none;
+}
+.landing-viewport {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  width: var(--orbit-width);
+  height: var(--orbit-height);
+  pointer-events: none;
+  overflow: clip;
+  contain: paint;
+}
+/* The projected labels and their reflections share one color transition. */
+.landing-items {
+  --landing-ink: 0;
+  --landing-gradient: linear-gradient(90deg, #3267ff, #5389ed 48%, #9987e6);
+}
+.landing-items .smart-bar :is(.device-link > span, .support-text, .more-button > span:first-child) {
+  background-image: var(--landing-gradient);
+  background-clip: text;
+  -webkit-text-fill-color: rgb(32 33 36 / var(--landing-ink));
+}
+.landing-items .smart-bar .more-button > .material-symbols-outlined {
+  color: color-mix(in srgb, #9987e6, #202124 calc(100% * var(--landing-ink)));
+}
+.landing-items .smart-bar .brand-button {
+  position: relative;
+}
+.landing-items .smart-bar .brand-button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--landing-gradient);
+  mask: url('./google-gradient.svg') center / contain no-repeat;
+  opacity: calc(1 - var(--landing-ink));
+}
+
+.landing-items .smart-bar :is(.device-link > span, .support-text, .more-button > span:first-child) {
+  position: relative;
+  display: inline-block;
+}
+.landing-spectrum {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: auto;
+  height: auto;
+  max-width: none;
+  transform-origin: top left;
+  opacity: calc((1 - var(--landing-ink)) * var(--ink-alpha, 1));
+  pointer-events: none;
+}
+.landing-items.has-spectrum .smart-bar .brand-button::after { display: none; }
+.landing-items.has-spectrum .smart-bar :is(.device-link > span, .support-text, .more-button > span:first-child) {
+  background-image: none;
+}
+
+.landing-items.has-spectrum .smart-bar .brand-button img {
+  opacity: var(--landing-ink);
+}
+.landing-items.has-spectrum .smart-bar :is(.device-link > span, .support-text, .more-button > span:first-child) {
+  text-shadow: 1.7px 0 1.6px rgb(30 42 75 / var(--contact-shadow, 0));
+}
+
+.landing-items.has-spectrum .smart-bar .more-button > .material-symbols-outlined {
+  opacity: var(--ink-alpha, 1);
+}
+
+/* Anchor the Store capture at its header, as in Smart Navigation slide 2. */
+.smart-nav-photo {
+  --store-width: calc(1536px * 1440 / 1394);
+  --header-center: calc(var(--store-width) * 42 / 1440);
+  --dock-motion: 850ms cubic-bezier(.5, 0, 0, 1);
+}
+.landing-page {
+  position: absolute;
+  width: var(--store-width);
+  top: calc(50% - var(--header-center));
+  height: max(calc(var(--store-width) * .625), 50% + var(--header-center));
+  transform-origin: 50% var(--header-center);
+  border-radius: 18px;
+  overflow: hidden;
+  background: white;
+  box-shadow: 0 12px 48px rgb(32 33 36 / 8%);
+  opacity: 0;
+  filter: blur(16px);
+  transform: scale(.9);
+  pointer-events: none;
+}
+.landing-page img {
+  display: block;
+  width: 100%;
+  margin-top: 14px;
+  clip-path: inset(8.9% 0 0);
+}
+[data-buyer="true"] .landing-page,
+[data-scene="intent-store"] .landing-page {
+  opacity: 1;
+  filter: none;
+  transform: scale(1);
+}
+/* Local units are half stage size inside the 2x timeline camera. */
+.landing-paper {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  width: 960px;
+  height: 48.6px;
+  border-radius: 999px;
+  background: white;
+  box-shadow: 0 1px 3px #00000014, 0 4px 8px #00000014;
+  opacity: 0;
+}
+[data-scene="intent-store"] [data-navigation] .navigation-glass {
+  transform: scale(.8);
+}
+[data-scene="intent-store"] .landing-paper {
+  opacity: 1;
+  box-shadow: none;
+}
+[data-scene="intent-store"] .navigation-glass .iridescence { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .landing-page {
+    transition: transform var(--dock-motion), filter var(--dock-motion), opacity var(--dock-motion);
+  }
+  [data-pill="true"] [data-navigation]:has(canvas[data-ready]) .navigation-glass {
+    transition: transform var(--dock-motion), border-radius calc(.6s / var(--pill-speed)) var(--slide-ease),
+      --glass-mix calc(.6s / var(--pill-speed)) var(--slide-ease);
+  }
+  .landing-paper {
+    transition: opacity .45s ease-in-out, box-shadow .5s ease-out .35s;
+  }
+  .navigation-glass .iridescence { transition: opacity .55s ease-in-out .15s; }
+}
+
+[data-buyer="true"] .intent-camera { visibility: hidden; }
+/* Hand over to the interactive bar after the glass finishes docking. */
+[data-scene="intent-store"] .intent-camera { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-scene="intent-store"] .intent-camera { transition: opacity 0s 850ms; }
+  [data-scene="intent-store"] .buyer-sequence {
+    animation: reveal-docked-bar 850ms step-end;
+  }
+}
+@keyframes reveal-docked-bar {
+  from { visibility: hidden; }
+  to { visibility: visible; }
+}
+
+.smart-nav-photo:has(.buyer-sequence)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: rgb(0 0 0 / 50%);
+  opacity: 0;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .smart-nav-photo:has(.buyer-sequence)::after {
+    transition: opacity 300ms cubic-bezier(.5, 0, 0, 1);
+  }
+}
+.smart-nav-photo:has(.buyer-sequence .is-search-open)::after {
+  opacity: 1;
+  pointer-events: auto;
+}
+.buyer-sequence {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+}
+.buyer-sequence .search-morph-frame { pointer-events: auto; }
+.buyer-sequence .search-morph-surface {
+  background: white;
+  border: none;
+  box-shadow: none;
+}
+.buyer-sequence .device-nav {
+  --dn-stagger: calc(85ms / var(--buyer-rate));
+  --dn-blue-duration: calc(720ms / var(--buyer-rate));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .buyer-sequence[data-intro="true"] .device-link {
+    animation: buyer-label-exit calc(220ms / var(--buyer-rate)) ease-in both;
+  }
+}
+@keyframes buyer-label-exit {
+  to { opacity: 0; filter: blur(4px); transform: translateY(-4px); }
+}
