@@ -6,10 +6,16 @@ import { cubicBezier } from 'motion/react'
 import { Iridescence } from '../../engine/effects/Iridescence'
 import type { SurfaceCamera } from '../../engine/effects/renderGlass'
 import { SmartNavBar } from '../smart-navigation/nav-bar/SmartNavBar.jsx'
-import { SEQUENCE_LENGTH as length, SEQUENCE_SCALE } from '../smart-navigation/scenes/layout'
+import { SEQUENCE_LENGTH as length } from '../smart-navigation/scenes/layout'
 
-const colors = ['#41a9fc','#cbb4f6','#398bff','#8290f7']
+const glassColors = ['#41a9fc','#cbb4f6','#398bff','#8290f7']
+// Gemini Sky in the glass study’s accent, bloom, cool and warm order.
+const inkColors = ['#41a9fc', '#97d0fc', '#5fb6fc', '#7cc3fb']
 const height = 60
+// The timeline camera is already zoomed 2x. Leave 1/32 of the viewport on either side.
+const landingWidth = 15 / 16
+const landingScale = (orbitWidth: number) => orbitWidth * landingWidth / length
+export const dockingRatio = .8 / landingWidth
 const clamp = (x: number) => Math.min(1, Math.max(0, x))
 const smooth = (x: number) => clamp(x) ** 2 * (3 - 2 * clamp(x))
 const mix = (a: number, b: number, t: number) => a + (b - a) * t
@@ -68,7 +74,7 @@ export function NavigationLanding({ scene, speed }: { scene: string, speed: numb
   const spectrum = useRef<ReturnType<typeof landingInk>>(undefined)
   useLayoutEffect(() => {
     if (!landing) return
-    spectrum.current = landingInk(layer.current!, colors, speed)
+    spectrum.current = landingInk(layer.current!, inkColors, speed)
     return () => {
       spectrum.current?.dispose()
       spectrum.current = undefined
@@ -76,18 +82,22 @@ export function NavigationLanding({ scene, speed }: { scene: string, speed: numb
   }, [landing, speed])
   const starts = useRef<number[]>([])
   const heights = useRef<number[]>([])
-  const items = useRef<(ReturnType<typeof barBounds> & {node: HTMLElement, mirror: HTMLElement})[]>([])
+  const items = useRef<(ReturnType<typeof barBounds> & {
+    node: HTMLElement, mirror: HTMLElement, originX: number, originY: number, softDrop: boolean
+  })[]>([])
   useLayoutEffect(() => {
     const el = layer.current!
     const read = () => {
       const [reflection, bar] = el.querySelectorAll('.smart-bar')
       const mirrors = reflection.querySelectorAll<HTMLElement>(selectors)
       items.current = Array.from(bar.querySelectorAll<HTMLElement>(selectors), (node, i) => {
-        const bounds = barBounds(node, el)
-        // Support's flex container includes the gap all the way to Search.
+        const origin = barBounds(node, el)
+        // The flex spacer after Support can still be behind the lens while the
+        // word is in view. Only project the ink for clipping and launch timing.
         const text = node.querySelector<HTMLElement>('.support-text')
-        if (text) bounds.cx = barBounds(text, el).cx
-        return {node, mirror: mirrors[i], ...bounds}
+        const bounds = text ? barBounds(text, el) : origin
+        const softDrop = node.matches('.more-anchor,.nav-divider,.support-anchor')
+        return {node, mirror: mirrors[i], ...bounds, originX: origin.x, originY: origin.y, softDrop}
       })
     }
     read()
@@ -130,7 +140,7 @@ export function NavigationLanding({ scene, speed }: { scene: string, speed: numb
     const pitch = 70 * tilt * (1 - b)
     const perspective = new DOMMatrix()
     perspective.m34 = -(1 - b) / (h * (1 + .7 * smooth(a / .38)))
-    const endScale = SEQUENCE_SCALE * 1.25 / 2
+    const endScale = landingScale(w)
     const angledScale = .75 * h / (length * Math.sin(58 * Math.PI / 180) *
       (Math.cos(38 * Math.PI / 180) + .75 / 1.7 * Math.sin(38 * Math.PI / 180)))
     const approach = mix(barHeight, .19 * w, tilt) / height
@@ -161,22 +171,22 @@ export function NavigationLanding({ scene, speed }: { scene: string, speed: numb
       for (const [i, item] of items.current.entries()) {
         const {node, mirror, x:ox, y:oy, cx, cy} = item
         const closeUp = node.matches('.brand-button,.device-link,.more-anchor')
-        const room = !reduced
-          ? visibleHeight(view, w, h, ox, oy, item.width, item.height) : 112
-        const previous = i ? starts.current[i - 1] ?? Infinity : 0
-        const beat = previous + (beats[i] ?? 40)
-        // As the pullback accelerates, the trailing letters enter during the
-        // drop itself. Progressively reduce how much must be in view at launch.
-        const leading = Math.max(.2, .53 - .18 * (i - 2))
-        const ready = !closeUp || reduced || room >= 12 || (i < 2
-          ? visibleHeight(view, w, h * 1.06, ox + item.width * .14, oy, item.width * .72, item.height) >= 12
-          : visibleHeight(view, w, h * 1.14, ox, oy, item.width * leading, item.height) >= 8)
-        if (starts.current[i] === undefined && ready && dropTime >= beat) {
-          starts.current[i] = closeUp ? dropTime : beat
-          heights.current[i] = Math.max(24, room)
+        const beat = (i ? starts.current[i - 1] ?? Infinity : 0) + (beats[i] ?? 40)
+        if (starts.current[i] === undefined && dropTime >= beat) {
+          // Test framing only at launch. Re-clamping height as the camera retreats
+          // can lift a partially visible word back up in the middle of its fall.
+          const room = visibleHeight(view, w, h, ox, oy, item.width, item.height)
+          const leading = Math.max(.2, .53 - .18 * (i - 2))
+          const ready = !closeUp || reduced || room >= 12 || (i < 2
+            ? visibleHeight(view, w, h * 1.06, ox + item.width * .14, oy, item.width * .72, item.height) >= 12
+            : visibleHeight(view, w, h * 1.14, ox, oy, item.width * leading, item.height) >= 8)
+          if (ready) {
+            starts.current[i] = closeUp ? dropTime : beat
+            heights.current[i] = item.softDrop ? 14 : Math.max(closeUp ? 12 : 0, room)
+          }
         }
         const start = starts.current[i] ?? Infinity
-        const duration = closeUp ? dropMs : 1080
+        const duration = closeUp || item.softDrop ? dropMs : 1080
         const progress = reduced ? 1 : clamp((dropTime - start) / duration)
         // Keep queued controls out of the perspective near plane entirely.
         if (!progress) {
@@ -184,9 +194,17 @@ export function NavigationLanding({ scene, speed }: { scene: string, speed: numb
           node.style.transform = mirror.style.transform = 'none'
           continue
         }
+        const airborne = 1 - fall(item.softDrop ? progress * (.64 + .36 * progress) : progress)
+        const z = (3 + (heights.current[i] ?? 0) * airborne) * (1 - b)
+        // Offscreen utilities can pass behind the camera during the low orbit.
+        // Keep the whole box in front of the lens before dividing by perspective.
+        const nearW = view.m44 + view.m34 * z + view.m14 * ox + view.m24 * oy
+          + Math.min(0, view.m14 * item.width) + Math.min(0, view.m24 * item.height)
+        if (nearW < .05) {
+          node.style.visibility = mirror.style.visibility = 'hidden'
+          continue
+        }
         node.style.visibility = 'inherit'
-        const airborne = 1 - fall(progress)
-        const z = (3 + Math.min((heights.current[i] ?? 112) * airborne, room * .96)) * (1 - b)
         drops.push({ item, progress, closeUp, airborne, z })
         if (!node.matches('.nav-divider')) {
           // The last few controls launch offscreen. Keep focus on the visible
@@ -199,7 +217,7 @@ export function NavigationLanding({ scene, speed }: { scene: string, speed: numb
         }
       }
       for (const { item, progress, closeUp, airborne, z } of drops) {
-        const {node, mirror, x:ox, y:oy, cx, cy} = item
+        const {node, mirror, x:ox, y:oy, cx, cy, originX, originY, softDrop} = item
         // Project the item's lowest corner so the whole silhouette starts above
         // the frame. Ease the extra travel to zero without crossing the near plane.
         let bottom = 0
@@ -211,13 +229,14 @@ export function NavigationLanding({ scene, speed }: { scene: string, speed: numb
             }
           }
         }
-        const lift = ((closeUp ? bottom : Math.min(h, bottom)) + .045 * h) * airborne
-        const alpha = airborne > 0 ? smooth((bottom - lift) / (.075 * h)) * smooth(progress / .27) : 1
+        const lift = ((closeUp || softDrop ? bottom : Math.min(h, bottom)) + .045 * h) * airborne
+        const fade = softDrop ? smooth(progress / .43) : smooth(progress / .27)
+        const alpha = airborne > 0 ? smooth((bottom - lift) / ((softDrop ? .18 : .075) * h)) * fade : 1
         const blur = lens.sigma(lens.depthAt(cx, cy, z), z)
         // Project each item at its height above the glass.
-        const matrix = new DOMMatrix().translate(-ox,-oy).multiply(view)
-        node.style.transform = new DOMMatrix().translate(0, -lift).multiply(matrix).translate(ox,oy,z).toString()
-        const hasInk = spectrum.current && node.matches('.brand-button,.device-link,.more-anchor,.support-anchor')
+        const matrix = new DOMMatrix().translate(-originX,-originY).multiply(view)
+        node.style.transform = new DOMMatrix().translate(0, -lift).multiply(matrix).translate(originX,originY,z).toString()
+        const hasInk = spectrum.current && node.matches('.brand-button,.device-link,.more-anchor,.nav-divider,.support-anchor')
         // Fade the high-res canvas directly. Group opacity flattens it before projection.
         node.style.opacity = hasInk ? '1' : String(alpha)
         if (hasInk) {
@@ -228,7 +247,7 @@ export function NavigationLanding({ scene, speed }: { scene: string, speed: numb
         const reflection = .17 * strength * alpha * Math.exp(-6 * airborne) * (1 - smooth((progress - .58) / .42))
         mirror.style.visibility = reflection > .001 ? 'inherit' : 'hidden'
         if (reflection > .001) {
-          mirror.style.transform = matrix.translate(ox,oy,-z).toString()
+          mirror.style.transform = matrix.translate(originX,originY,-z).toString()
           mirror.style.opacity = String(reflection)
           const reflected = lens.sigma(lens.depthAt(cx, cy, -z), -z)
           mirror.style.filter = `blur(${Math.hypot(1.7, reflected)}px)`
@@ -247,15 +266,18 @@ export function NavigationLanding({ scene, speed }: { scene: string, speed: numb
           node.style.filter = blur > .02 ? `blur(${blur}px) ${shade}` : shade || 'none'
         }
       }
+      // Paint visible glyphs after their transforms and focus have been resolved.
+      if (drops.length) spectrum.current?.draw()
     }
     return { projection: view.scale(height,height,height), aspect: length / height, focus: lens.focus }
   }
 
   return <>
-    <Iridescence mode="glass" colors={colors}
+    <Iridescence mode="glass" colors={glassColors}
       morphFrom={['#00ae59','#79caff']} ripples={scene !== 'intent-navigation' && scene !== 'intent-zoom'}
       camera={camera} speed={speed} paused={scene === 'intent-navigation' || scene === 'intent-zoom'} />
-    <div className="landing-paper" aria-hidden="true" />
+    <div className="landing-paper" aria-hidden="true"
+      style={{ width: `calc(var(--orbit-width) * ${landingWidth})`, aspectRatio: String(length / height) }} />
     <div className="landing-viewport" aria-hidden="true" inert>
       <div className="landing-items" ref={layer}><Contents /><Contents /></div>
     </div>

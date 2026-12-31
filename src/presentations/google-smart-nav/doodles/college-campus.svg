@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 226" fill="none" stroke="#08090c" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="First day on campus">
+  <path id="pennant" d="M155 66Q156 41 154 16Q174 11 189 19Q201 24 218 21Q211 36 190 37C174 38 174 31 155 35"/>
+  <path id="roof" d="M55 111L96 91Q119 83 154 65Q188 78 204 88L261 111L256 124Q220 126 180 124L136 125Q95 123 60 126Z"/>
+  <path id="clock" d="M155 82C134 82 132 114 155 113C177 113 175 82 155 82ZM155 90L154 99L161 102"/>
+  <path id="columns" d="M75 126L76 180M96 126Q94 150 97 180M219 126L218 180M241 125L240 180"/>
+  <path id="door" d="M130 180L130 160C130 126 183 125 184 159L185 181M157 137L156 180"/>
+  <path id="steps" d="M62 194L63 181L106 180Q140 182 167 180L206 181L252 180L254 194M46 205L47 194Q85 196 121 194L193 195L270 193L271 205M24 206L76 206L128 205Q163 207 194 206L249 205L294 206"/>
+  <path id="rays" d="M90 53L84 41M34 87L19 83M280 94L293 85"/>
+  <path transform="translate(54 59)" stroke-width="5" d="M-18 2 Q-5 0 -2 -19 Q1 -5 17 -2 Q3 2 2 19 Q-4 5 -18 2Z"/>
+  <path transform="translate(260 57)" stroke-width="5" d="M-17 -1 Q-4 -1 2 -18 Q3 -4 16 1 Q2 4 -1 18 Q-3 3 -17 -1Z"/>
+</svg>

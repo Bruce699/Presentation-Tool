@@ -1,7 +1,10 @@
-import { useId, useLayoutEffect, useRef, useState } from 'react'
+import { Signature } from './Signature'
+import { profileStyle } from './profileStyle'
+import { useLayoutEffect, useRef, useState } from 'react'
 import type { SceneProps } from '../../engine/types'
 import { BuyerSequence, buyerScenes } from './BuyerSequence'
-import { NavigationLanding } from './NavigationLanding'
+import { STAGE_W } from '../../engine/Stage'
+import { NavigationLanding, dockingRatio } from './NavigationLanding'
 import { colors } from './colors'
 import photo from './google-sf.jpg'
 import phone from './phone-mock.png'
@@ -21,59 +24,6 @@ import './photo.css'
 
 const pillSpeed = 1.15
 
-const size = 128
-const outline = getSvgPath({ width: size, height: size, cornerRadius: 24, cornerSmoothing: .6 })
-const profileStyle = { width: size, height: size, clipPath: `path('${outline}')` }
-
-// Pen paths follow the Caveat outlines at a 100-unit font size.
-const signatures = {
-  bruce: {
-    label: 'Bruce', width: 208, positions: '0 52.1 88.1 125.1 160.9',
-    strokes: [
-      [0, 110, 'M34 17 Q21 47 11 76'],
-      [115, 245, 'M30 18 C49 11 62 20 50 33 Q37 51 21 51 C39 45 58 51 50 69 Q34 94 16 80'],
-      [360, 125, 'M75 43 Q67 61 65 75 Q68 58 85 51 Q90 48 96 49'],
-      [480, 160, 'M110 46 Q94 81 111 72 Q123 65 126 47 Q117 70 125 78'],
-      [635, 120, 'M158 55 C166 35 145 42 139 65 Q134 88 162 66'],
-      [750, 150, 'M176 56 Q190 64 197 50 C197 41 183 40 176 59 Q169 86 193 70'],
-    ],
-  },
-  chris: {
-    label: 'Chris', width: 204, positions: '0 47.4 94.1 130.1 149.1',
-    strokes: [
-      [0, 245, 'M46 37 C69 0 37 12 20 45 Q-1 106 48 70'],
-      [250, 200, 'M78 17 Q66 48 60 73 Q94 37 89 62 Q86 75 97 70'],
-      [450, 130, 'M117 43 Q109 61 107 75 Q110 58 127 51 Q132 48 138 49'],
-      [575, 85, 'M149 52 L142 78'],
-      [670, 60, 'M156 28 L152 36'],
-      [730, 195, 'M183 53 Q196 30 169 49 Q158 60 170 66 Q191 81 160 76'],
-    ],
-  },
-} as const
-
-function Signature({ name }: { name: keyof typeof signatures }) {
-  const mask = useId()
-  const { label, width, positions, strokes } = signatures[name]
-  return (
-    <svg className="profile-signature" viewBox={`0 0 ${width} 100`} width={width * .46} aria-hidden="true">
-      <defs>
-        <mask id={mask} maskUnits="userSpaceOnUse" x="0" y="0" width={width} height="100">
-          <g fill="none" stroke="white" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round">
-            {strokes.map(([start, duration, path], i) => (
-              <path key={i} pathLength="1" d={path}
-                style={{
-                  animationDuration: `calc(${duration}ms / var(--pen-speed))`,
-                  animationDelay: `calc(var(--pen-delay) + ${start}ms / var(--pen-speed))`,
-                }} />
-            ))}
-          </g>
-        </mask>
-      </defs>
-      <text mask={`url(#${mask})`} x={positions} y="80">{label}</text>
-    </svg>
-  )
-}
-
 const brand = {
   blue: 'linear-gradient(to bottom right, #3385ff 56%, #aaa8ff)',
   red: 'linear-gradient(to bottom right, #fc4141 56%, #ff649f)',
@@ -89,6 +39,20 @@ const projects = [
   ['Motion Design System', 8, 10, brand.red],
   ['Inline Generative UI', 9, 12, brand.green],
 ] as const
+
+export const headingScenes = [
+  { id: 'back-to-beginning', title: 'Back to the beginning...' },
+  { id: 'intent-question', title: 'What does great navigation feel like?' },
+] as const
+
+export function HeadingSlide({ sceneId }: SceneProps) {
+  const heading = headingScenes.find(scene => scene.id === sceneId)
+  return (
+    <div className="smart-nav-photo" data-scene={sceneId}>
+      <h1 style={{ color: colors.black, opacity: 1, filter: 'none' }}>{heading?.title}</h1>
+    </div>
+  )
+}
 
 export function PhotoSlide({ sceneId, thumbnail }: SceneProps) {
   const buyer = buyerScenes.some(scene => scene.id === sceneId)
@@ -161,6 +125,10 @@ export function PhotoSlide({ sceneId, thumbnail }: SceneProps) {
       target.style.setProperty('--pill-width', `${.8 * frameWidth / zoom}px`)
       target.style.setProperty('--navigation-zoom', String(zoom))
       target.style.setProperty('--orbit-width', `${frameWidth / zoom}px`)
+      // Full-bleed stages can be wider than the design canvas. Keep the page,
+      // glass backing and interactive bar on the camera's width through handoff.
+      slide.current?.style.setProperty('--store-scale', String(frameWidth / STAGE_W))
+      target.style.setProperty('--dock-ratio', String(dockingRatio))
       target.style.setProperty('--orbit-height', `${parseFloat(getComputedStyle(frame).height) / zoom}px`)
       const x = (view.left + view.width / 2 - bar.left - bar.width / 2) * factor
       const y = (view.top + view.height / 2 - bar.top - bar.height / 2) * factor
@@ -216,7 +184,14 @@ export function PhotoSlide({ sceneId, thumbnail }: SceneProps) {
       />
       {pill && (
         <div className="landing-page" aria-hidden="true">
-          <img src={hero} alt="" draggable={false} />
+          <div className="store-scroll" onScroll={event => {
+            const view = event.currentTarget
+            view.classList.toggle('is-scrolled', view.scrollTop > 1)
+          }}>
+            {[hero, features, products, footer].map(src => (
+              <img key={src} src={src} alt="" draggable={false} />
+            ))}
+          </div>
         </div>
       )}
       {(buyer || sceneId === 'intent-store') && <BuyerSequence scene={sceneId} thumbnail={thumbnail} />}

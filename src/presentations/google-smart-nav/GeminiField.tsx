@@ -33,8 +33,12 @@ const symbols = [
 const cells = Array.from({ length: 50 }, (_, i) => {
   const x = i % 10 - 4.5
   const y = Math.floor(i / 10) - 2
-  const ring = Math.round(Math.hypot(Math.abs(x) - .5, y))
-  return { x, y, ring, symbol: (i < 24 ? i : i - 26 + 11) % symbols.length }
+  const distance = Math.hypot(Math.abs(x) - .5, y)
+  const ring = Math.round(distance)
+  // The pulse travels quickly near the portraits, then slows at the perimeter.
+  const radius = (distance - 1) / (Math.hypot(4, 2) - 1)
+  const pulseDelay = 820 * radius * (.56 + .44 * radius)
+  return { x, y, ring, pulseDelay, symbol: (i < 24 ? i : i - 26 + 11) % symbols.length }
 }).filter(cell => cell.ring > 0)
 
 export function GeminiField() {
@@ -57,7 +61,7 @@ export function GeminiField() {
           ))}
         </defs>
       </svg>
-      {cells.map(({ x, y, ring, symbol }) => {
+      {cells.map(({ x, y, ring, pulseDelay, symbol }) => {
         const href = '#' + id + '-glyph-' + symbol
         // Anchor the inner columns to the portraits and distribute the rest to the margins.
         const fraction = (Math.abs(x) - .5) / 4
@@ -68,7 +72,7 @@ export function GeminiField() {
           top: (50 + y * 20) + '%',
           '--dx': x * 46 + 'px', '--dy': y * 50 + 'px',
           '--arrival': (ring - 1) * 115 + 'ms',
-          '--glint': (ring - 1) * 160 + (y + 2) * 38 + (x + 4.5) * 12 + 'ms',
+          '--glint': pulseDelay + 'ms',
         } as CSSProperties
         return (
           <svg key={x + ',' + y} style={style} viewBox="0 0 24 24">

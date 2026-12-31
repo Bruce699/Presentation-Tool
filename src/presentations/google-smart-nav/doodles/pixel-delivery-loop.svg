@@ -1,0 +1,113 @@
+<svg overflow="hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 226" fill="none" stroke="#08090c" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="title">
+  <title id="title">An animated delivery truck carrying a new Pixel phone</title>
+<defs>
+  <g id="body"><path d="M73 175Q59 176 48 173C44 172 46 162 46 153L48 133Q50 124 49 109L50 84L52 58Q51 40 55 31C58 24 68 24 80 23L92 24L101 23Q113 24 125 22C143 20 160 23 176 22Q201 20 203 31C206 45 202 56 204 71L203 100Q205 120 202 143L203 170"/>
+    <path d="M205 65C222 64 231 60 247 64Q255 66 260 76L264 86L269 92L272 99Q276 110 281 115C289 120 300 118 302 130Q304 144 302 158C302 169 295 170 279 171M230 172Q209 171 194 173L184 174L173 172L161 173Q139 176 125 174"/>
+    <path d="M222 82Q232 79 243 81Q248 83 251 92L262 114Q247 117 223 115C219 115 220 106 221 99Z"/>
+    <path d="M221 132Q225 131 231 132M302 139C281 135 281 156 302 152"/>
+    <path d="M49 155Q64 154 80 155M119 154C141 155 177 150 202 152"/></g>
+  <g id="phone"><path d="M92 53C91 46 95 42 102 42L114 41L124 38L134 37Q145 35 146 45L149 59L149 66L152 77L153 90L157 112Q160 125 151 126L111 132C105 133 103 128 102 121L98 91Q94 73 92 53Z"/>
+    <path d="M108 55L130 52C141 51 141 66 134 67L110 70C100 71 99 57 108 55Z" stroke-width="5.6"/></g>
+  <g id="rear"><path d="M101 149C88 147 76 155 74 168Q70 183 82 194C90 202 108 202 117 192Q128 181 123 166C121 157 111 149 101 149Z"/>
+    <path d="M101 167C90 164 88 181 99 181C107 182 111 169 101 167Z"/><path d="M87 166Q88 163 92 161" stroke-width="4.8"/></g>
+  <g id="front">    <path d="M252 147C238 148 229 159 230 173Q230 186 241 193C255 202 276 192 279 177Q282 165 274 155C269 148 259 146 252 147Z"/>
+    <path d="M256 165C248 162 243 176 253 178Q262 179 262 170Q261 166 256 165Z"/><path d="M264 183L268 177" stroke-width="4.8"/></g>
+  <g id="star" stroke-width="5.4"><path d="M172 62L175 88M162 77L186 72M166 67L182 83M165 86L182 64"/></g>
+  <g id="glint" stroke-width="5.4">    <path d="M72 101L87 118M69 115L90 105M81 98L77 122"/></g>
+</defs>
+<style>
+  #strip { animation: drive 800ms steps(8,end) infinite }
+  @keyframes drive { to { transform: translateY(-1808px) } }
+  @media (prefers-reduced-motion: reduce) { #strip { animation: none } }
+</style>
+<g id="strip">
+<g id="pose-1" transform="translate(0 0)">
+  <path d="M24 88Q31 89 39 87M10 113L29 112M21 141L40 140"/>
+  <g transform="translate(0 2) rotate(0.3 170 172)">
+    <use href="#body" transform="translate(0 0)"/>
+    <use href="#phone" transform="translate(0 10) rotate(5 125 84)"/>
+    <use href="#star" transform="translate(174 75) scale(0.52) translate(-174 -75)"/>
+    <use href="#glint" transform="translate(80 110) scale(0.83) translate(-80 -110)"/>
+  </g>
+  <use href="#rear" transform="rotate(0 99 174)"/>
+  <use href="#front" transform="rotate(0 254.5 171.5)"/>
+</g>
+<g id="pose-2" transform="translate(0 226)">
+  <path d="M8 90L29 89M16 136Q22 133 32 135"/>
+  <g transform="translate(0 0) rotate(0 170 172)">
+    <use href="#body" transform="translate(0 0)"/>
+    <use href="#phone" transform="translate(1 0) rotate(1 125 84)"/>
+    <use href="#star" transform="translate(174 75) scale(0.8) translate(-174 -75)"/>
+    <use href="#glint" transform="translate(80 110) scale(0.55) translate(-80 -110)"/>
+  </g>
+  <use href="#rear" transform="rotate(45 99 174)"/>
+  <use href="#front" transform="rotate(45 254.5 171.5)"/>
+</g>
+<g id="pose-3" transform="translate(0 452)">
+  <path d="M25 83L37 84M19 108L40 106M7 135L19 134"/>
+  <g transform="translate(0 -2) rotate(-0.35 170 172)">
+    <use href="#body" transform="translate(0 0)"/>
+    <use href="#phone" transform="translate(2 -5) rotate(-2 125 84)"/>
+    <use href="#star" transform="translate(174 75) scale(1) translate(-174 -75)"/>
+    <use href="#glint" transform="translate(80 110) scale(0.28) translate(-80 -110)"/>
+  </g>
+  <use href="#rear" transform="rotate(90 99 174)"/>
+  <use href="#front" transform="rotate(90 254.5 171.5)"/>
+</g>
+<g id="pose-4" transform="translate(0 678)">
+  <path d="M12 86L31 85M8 111Q17 112 27 110"/>
+  <g transform="translate(0 -1) rotate(-0.3 170 172)">
+    <use href="#body" transform="translate(0 0)"/>
+    <use href="#phone" transform="translate(2 -6) rotate(-4 125 84)"/>
+    <use href="#star" transform="translate(174 75) scale(0.92) translate(-174 -75)"/>
+    <use href="#glint" transform="translate(80 110) scale(0.55) translate(-80 -110)"/>
+  </g>
+  <use href="#rear" transform="rotate(135 99 174)"/>
+  <use href="#front" transform="rotate(135 254.5 171.5)"/>
+</g>
+<g id="pose-5" transform="translate(0 904)">
+  <path d="M7 87L19 88M26 117L39 116M14 143Q26 141 39 142"/>
+  <g transform="translate(0 1) rotate(0 170 172)">
+    <use href="#body" transform="translate(0 0)"/>
+    <use href="#phone" transform="translate(1 -3) rotate(-5 125 84)"/>
+    <use href="#star" transform="translate(174 75) scale(0.6) translate(-174 -75)"/>
+    <use href="#glint" transform="translate(80 110) scale(0.8) translate(-80 -110)"/>
+  </g>
+  <use href="#rear" transform="rotate(180 99 174)"/>
+  <use href="#front" transform="rotate(180 254.5 171.5)"/>
+</g>
+<g id="pose-6" transform="translate(0 1130)">
+  <path d="M15 118L33 116M7 144L23 143"/>
+  <g transform="translate(0 0) rotate(0.35 170 172)">
+    <use href="#body" transform="translate(0 0)"/>
+    <use href="#phone" transform="translate(-1 3) rotate(-4 125 84)"/>
+    <use href="#star" transform="translate(174 75) scale(0.28) translate(-174 -75)"/>
+    <use href="#glint" transform="translate(80 110) scale(1) translate(-80 -110)"/>
+  </g>
+  <use href="#rear" transform="rotate(225 99 174)"/>
+  <use href="#front" transform="rotate(225 254.5 171.5)"/>
+</g>
+<g id="pose-7" transform="translate(0 1356)">
+  <path d="M17 91Q28 90 41 91M7 116L21 115M28 139L41 137"/>
+  <g transform="translate(0 -1) rotate(0.15 170 172)">
+    <use href="#body" transform="translate(0 0)"/>
+    <use href="#phone" transform="translate(-2 10) rotate(-2 125 84)"/>
+    <use href="#star" transform="translate(174 75) scale(0.48) translate(-174 -75)"/>
+    <use href="#glint" transform="translate(80 110) scale(0.79) translate(-80 -110)"/>
+  </g>
+  <use href="#rear" transform="rotate(270 99 174)"/>
+  <use href="#front" transform="rotate(270 254.5 171.5)"/>
+</g>
+<g id="pose-8" transform="translate(0 1582)">
+  <path d="M9 92L25 91M16 141L34 140"/>
+  <g transform="translate(0 1) rotate(-0.1 170 172)">
+    <use href="#body" transform="translate(0 0)"/>
+    <use href="#phone" transform="translate(-1 8) rotate(2 125 84)"/>
+    <use href="#star" transform="translate(174 75) scale(0.62) translate(-174 -75)"/>
+    <use href="#glint" transform="translate(80 110) scale(0.64) translate(-80 -110)"/>
+  </g>
+  <use href="#rear" transform="rotate(315 99 174)"/>
+  <use href="#front" transform="rotate(315 254.5 171.5)"/>
+</g>
+</g>
+</svg>

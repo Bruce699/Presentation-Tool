@@ -16,13 +16,15 @@ export type SurfaceCamera = (view: { width: number, height: number, barHeight: n
   } | undefined
 
 interface Settings {
-  inkPass?: (canvas: HTMLCanvasElement) => void
+  inkPass?: (canvas: HTMLCanvasElement, seconds: number) => void
   camera?: SurfaceCamera
   morphFrom?: [string, string]
   ripples?: boolean
   colors: string[]
   gradient: boolean | "vertical"
   speed: number
+  shimmerOffset?: number
+  shimmerShift?: number
   intensity: number
   glow: number
   paused: boolean
@@ -76,9 +78,9 @@ export function renderGlass(canvas: HTMLCanvasElement) {
   }
 
   let morphing = false
-  function paint() {
+  function paint(now = performance.now()) {
     if (!program) return
-    const age = waveRate * ((performance.now() - rippleStart) * options.speed - 140) / 1000
+    const age = waveRate * ((now - rippleStart) * options.speed - 140) / 1000
     const waveReveal = !!options.morphFrom && !!options.ripples && !motion.matches
     gl.uniform1i(gl.getUniformLocation(program, 'waveReveal'), Number(waveReveal))
     if (options.morphFrom) {
@@ -120,13 +122,13 @@ export function renderGlass(canvas: HTMLCanvasElement) {
     }
     gl.uniform1f(cameraProgress, orbit ? progress : -1)
     gl.uniform1f(waveClock, displaced && !pose ? age : -1)
-    gl.uniform1f(clock, seconds)
+    gl.uniform1f(clock, seconds + (options.shimmerOffset ?? 0))
     if (displaced && !pose) {
       gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 2 * (columns + 1), rows)
     } else {
       gl.drawArrays(gl.TRIANGLES, 0, 3)
     }
-    options.inkPass?.(canvas)
+    options.inkPass?.(canvas, seconds)
     if (!canvas.hasAttribute('data-ready')) canvas.setAttribute('data-ready', '')
   }
 
@@ -137,11 +139,13 @@ export function renderGlass(canvas: HTMLCanvasElement) {
     if (moving && last) seconds += Math.min(64, now - last) * options.speed / 1000
     last = moving ? now : 0
     applyPalette(now)
-    paint()
-    if (moving || blend || morphing) frame = requestAnimationFrame(draw)
+    paint(now)
+    if (!options.inkPass && (moving || blend || morphing)) frame = requestAnimationFrame(draw)
   }
 
   function wake() {
+    // The offscreen ink strip is driven by its consumer's camera frame.
+    if (options?.inkPass) return
     if (frame) cancelAnimationFrame(frame)
     last = 0
     frame = requestAnimationFrame(draw)
@@ -188,7 +192,7 @@ export function renderGlass(canvas: HTMLCanvasElement) {
     gl.uniform1f(gl.getUniformLocation(program, 'padding'), pad)
     // ResizeObserver runs after animation frames. A resized canvas is empty
     // until drawn again, so paint before the browser composites this frame.
-    if (resized && visible && !document.hidden) paint()
+    if (resized && visible && !document.hidden && !options.inkPass) paint()
     if (!frame) wake()
   }
 
@@ -218,6 +222,7 @@ export function renderGlass(canvas: HTMLCanvasElement) {
     gl.uniform1i(gl.getUniformLocation(program, 'glassBody'), Number(!!settings.morphFrom || !!settings.ripples))
     gl.uniform1f(gl.getUniformLocation(program, 'intensity'), settings.intensity)
     gl.uniform1f(gl.getUniformLocation(program, 'halo'), settings.glow)
+    gl.uniform1f(gl.getUniformLocation(program, 'shimmerShift'), settings.shimmerShift ?? 0)
     if (settings.paused !== previous?.paused || !settings.speed) last = 0
     measure()
   }
@@ -261,6 +266,7 @@ export function renderGlass(canvas: HTMLCanvasElement) {
     program = null
   }
   const intersection = new IntersectionObserver(([entry]) => {
+    if (options?.inkPass) return
     visible = entry.isIntersecting
     wake()
   })
@@ -275,6 +281,9 @@ export function renderGlass(canvas: HTMLCanvasElement) {
   canvas.addEventListener('webglcontextrestored', init)
   return {
     update,
+    drawInk() {
+      if (options?.inkPass) draw(performance.now())
+    },
     dispose() {
       resize.disconnect()
       intersection.disconnect()

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 226" fill="none" stroke="#08090c" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="First day on campus">
+  <style>
+    @keyframes campus-ink {
+      from { stroke-dashoffset: 1.05; opacity: 0 }
+      8% { opacity: 1 }
+      to { stroke-dashoffset: 0; opacity: 1 }
+    }
+  </style>
+  <g class="roof">
+    <path d="M55 111L96 91Q119 83 154 65Q188 78 204 88L261 111L256 124Q220 126 180 124L136 125Q95 123 60 126Z" pathLength="1" stroke-dasharray="1.05 1.05" style="animation:campus-ink 420ms ease-in-out 0ms both"/>
+  </g>
+  <g class="columns">
+    <path d="M75 126L76 180" pathLength="1" stroke-dasharray="1.05 1.05" style="animation:campus-ink 195ms ease-in-out 215ms both"/>
+    <path d="M96 126Q94 150 97 180" pathLength="1" stroke-dasharray="1.05 1.05" style="animation:campus-ink 195ms ease-in-out 254ms both"/>
+    <path d="M219 126L218 180" pathLength="1" stroke-dasharray="1.05 1.05" style="animation:campus-ink 195ms ease-in-out 293ms both"/>
+    <path d="M241 125L240 180" pathLength="1" stroke-dasharray="1.05 1.05" style="animation:campus-ink 195ms ease-in-out 332ms both"/>
+  </g>
+  <g class="steps">
+    <path d="M62 194L63 181L106 180Q140 182 167 180L206 181L252 180L254 194" pathLength="1" stroke-dasharray="1.05 1.05" style="animation:campus-ink 280ms ease-in-out 358ms both"/>
+    <path d="M46 205L47 194Q85 196 121 194L193 195L270 193L271 205" pathLength="1" stroke-dasharray="1.05 1.05" style="animation:campus-ink 280ms ease-in-out 406ms both"/>
+    <path d="M24 206L76 206L128 205Q163 207 194 206L249 205L294 206" pathLength="1" stroke-dasharray="1.05 1.05" style="animation:campus-ink 280ms ease-in-out 454ms both"/>
+  </g>
+  <g class="door">
+    <path d="M130 180L130 160C130 126 183 125 184 159L185 181" pathLength="1" stroke-dasharray="1.05 1.05" style="animation:campus-ink 240ms ease-in-out 405ms both"/>
+    <path d="M157 137L156 180" pathLength="1" stroke-dasharray="1.05 1.05" style="animation:campus-ink 115ms ease-in-out 520ms both"/>
+  </g>
+  <g class="clock">
+    <path d="M155 82C134 82 132 114 155 113C177 113 175 82 155 82Z" pathLength="1" stroke-dasharray="1.05 1.05" style="animation:campus-ink 190ms ease-in-out 339ms both"/>
+    <path d="M155 90L154 99L161 102" pathLength="1" stroke-dasharray="1.05 1.05" style="animation:campus-ink 115ms ease-in-out 491ms both"/>
+  </g>
+  <g class="pennant">
+    <path d="M155 66Q156 41 154 16" pathLength="1" stroke-dasharray="1.05 1.05" style="animation:campus-ink 145ms ease-in-out 260ms both"/>
+    <path d="M154 16Q174 11 189 19Q201 24 218 21Q211 36 190 37C174 38 174 31 155 35" pathLength="1" stroke-dasharray="1.05 1.05" style="animation:campus-ink 280ms ease-in-out 370ms both">
+      <animate attributeName="d" dur=".8s" calcMode="discrete" repeatCount="indefinite" values="M154 16Q174 11 189 19Q201 24 218 21Q211 36 190 37C174 38 174 31 155 35;M154 16Q171 9 188 16Q202 24 217 27Q206 40 190 36C173 33 173 29 155 35;M154 16Q169 11 185 14Q202 19 215 30Q200 41 186 34C173 29 170 31 155 35;M154 16Q170 13 184 14Q199 14 214 26Q199 35 184 32C172 31 167 32 155 35;M154 16Q169 17 183 16Q198 11 217 17Q200 30 185 33C169 36 168 35 155 35;M154 16Q168 20 185 18Q201 13 218 10Q208 26 188 33C173 39 166 37 155 35;M154 16Q169 19 186 21Q204 19 218 11Q210 29 191 35C176 40 167 36 155 35;M154 16Q171 14 187 21Q204 24 219 15Q213 32 191 37C175 40 169 33 155 35"/>
+    </path>
+  </g>
+  <g transform="translate(54 59)">
+    <animateTransform attributeName="transform" type="translate" dur=".8s" calcMode="discrete" repeatCount="indefinite" values="48 54;50 55;54 58;58 61;60 62;58 61;54 58;50 55"/>
+    <path d="M-19 1 Q-5 -1 -1 -19 Q2 -4 17 -1 Q3 3 0 20 Q-4 5 -19 1Z" stroke-width="5" pathLength="1" stroke-dasharray="1.05 1.05" style="animation:campus-ink 184ms ease-in-out 532ms both">
+      <animate attributeName="d" dur=".8s" calcMode="discrete" repeatCount="indefinite"
+        values="M-19 1 Q-5 -1 -1 -19 Q2 -4 17 -1 Q3 3 0 20 Q-4 5 -19 1Z;M-18 0 Q-4 -2 0 -20 Q2 -5 18 0 Q4 3 1 19 Q-4 4 -18 0Z;M-17 -1 Q-4 -1 2 -18 Q3 -4 16 1 Q2 4 -1 18 Q-3 3 -17 -1Z;M-16 -1 Q-3 -2 1 -17 Q3 -3 15 2 Q2 4 -2 17 Q-3 3 -16 -1Z;M-15 0 Q-4 -1 0 -16 Q2 -4 14 1 Q2 3 -1 16 Q-3 4 -15 0Z;M-16 1 Q-4 -1 -1 -17 Q2 -4 15 0 Q3 3 0 17 Q-3 4 -16 1Z;M-17 2 Q-4 -1 -2 -18 Q2 -4 16 -1 Q3 3 1 18 Q-3 5 -17 2Z;M-18 2 Q-5 0 -2 -19 Q1 -5 17 -2 Q3 2 2 19 Q-4 5 -18 2Z"/>
+    </path>
+  </g>
+  <g transform="translate(260 57)">
+    <animateTransform attributeName="transform" type="translate" dur=".8s" calcMode="discrete" repeatCount="indefinite" values="264 54;260 57;256 60;254 61;256 60;260 57;264 54;266 53"/>
+    <path d="M-15 0 Q-4 -1 0 -16 Q2 -4 14 1 Q2 3 -1 16 Q-3 4 -15 0Z" stroke-width="5" pathLength="1" stroke-dasharray="1.05 1.05" style="animation:campus-ink 184ms ease-in-out 647ms both">
+      <animate attributeName="d" dur=".8s" calcMode="discrete" repeatCount="indefinite"
+        values="M-15 0 Q-4 -1 0 -16 Q2 -4 14 1 Q2 3 -1 16 Q-3 4 -15 0Z;M-16 1 Q-4 -1 -1 -17 Q2 -4 15 0 Q3 3 0 17 Q-3 4 -16 1Z;M-17 2 Q-4 -1 -2 -18 Q2 -4 16 -1 Q3 3 1 18 Q-3 5 -17 2Z;M-18 2 Q-5 0 -2 -19 Q1 -5 17 -2 Q3 2 2 19 Q-4 5 -18 2Z;M-19 1 Q-5 -1 -1 -19 Q2 -4 17 -1 Q3 3 0 20 Q-4 5 -19 1Z;M-18 0 Q-4 -2 0 -20 Q2 -5 18 0 Q4 3 1 19 Q-4 4 -18 0Z;M-17 -1 Q-4 -1 2 -18 Q3 -4 16 1 Q2 4 -1 18 Q-3 3 -17 -1Z;M-16 -1 Q-3 -2 1 -17 Q3 -3 15 2 Q2 4 -2 17 Q-3 3 -16 -1Z"/>
+    </path>
+  </g>
+  <g transform="translate(90 53)">
+    <path d="M0 0L-6 -12" pathLength="1" stroke-dasharray="1.05 1.05" style="animation:campus-ink 128ms ease-in-out 640ms both">
+      <animateTransform attributeName="transform" type="scale" dur=".8s" calcMode="discrete" repeatCount="indefinite" values="1;0.85;0.45;0.05;0;0.22;0.64;1.1"/>
+    </path>
+  </g>
+  <g transform="translate(34 87)">
+    <path d="M0 0L-15 -4" pathLength="1" stroke-dasharray="1.05 1.05" style="animation:campus-ink 128ms ease-in-out 694ms both">
+      <animateTransform attributeName="transform" type="scale" dur=".8s" calcMode="discrete" repeatCount="indefinite" values="0.85;0.45;0.05;0;0.22;0.64;1.1;1"/>
+    </path>
+  </g>
+  <g transform="translate(280 94)">
+    <path d="M0 0L13 -9" pathLength="1" stroke-dasharray="1.05 1.05" style="animation:campus-ink 128ms ease-in-out 748ms both">
+      <animateTransform attributeName="transform" type="scale" dur=".8s" calcMode="discrete" repeatCount="indefinite" values="0;0.22;0.64;1.1;1;0.85;0.45;0.05"/>
+    </path>
+  </g>
+</svg>

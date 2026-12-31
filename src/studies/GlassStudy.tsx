@@ -1,3 +1,4 @@
+import { Spark } from '../engine/effects/GeminiSpark'
 import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import { glassPalette, Iridescence } from '../engine/effects/Iridescence'
 import { SmartNavBar } from '../presentations/smart-navigation/nav-bar/SmartNavBar.jsx'
@@ -56,12 +57,6 @@ function PlayIcon({ paused }: { paused: boolean }) {
   return <svg viewBox="0 0 20 20" width="17" height="17" fill="currentColor" aria-hidden="true">
     {paused ? <path d="M5 3.9Q5 2.2 6.5 3L17 9Q18.5 10 17 11L6.5 17Q5 17.8 5 16Z"/> :
       <path d="M4 4Q4 3 5 3H7Q8 3 8 4V16Q8 17 7 17H5Q4 17 4 16ZM12 4Q12 3 13 3H15Q16 3 16 4V16Q16 17 15 17H13Q12 17 12 16Z"/>}
-  </svg>
-}
-
-function Spark() {
-  return <svg aria-hidden="true" width="48" height="48" viewBox="0 0 48 48">
-    <path fill="currentColor" d="M24 1C26.5 16 32 21.5 47 24C32 26.5 26.5 32 24 47C21.5 32 16 26.5 1 24C16 21.5 21.5 16 24 1Z"/>
   </svg>
 }
 

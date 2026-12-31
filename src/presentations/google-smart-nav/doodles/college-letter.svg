@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 226" fill="none" stroke="#08090c" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Acceptance letter">
+  <path id="envelope" d="M83 67L55 91Q51 94 52 106L54 150L53 184Q52 202 65 202L109 201Q132 203 159 201L201 201Q231 203 256 200Q266 199 265 184L264 150L266 102Q266 92 259 89L231 68"/>
+  <path id="fold" d="M55 97Q76 111 99 123L130 143M187 143L220 123Q247 109 264 96M56 198L99 167Q117 154 135 141C148 131 162 126 176 135L213 161Q241 179 262 197"/>
+  <path id="letter" d="M86 114L83 75L80 42Q79 30 90 29L130 26Q157 26 171 23L210 20Q225 18 227 29L230 65Q230 85 235 114"/>
+  <path id="seal" d="M155 47C135 47 126 61 127 78C128 96 143 106 160 104C178 102 188 88 185 70C182 53 170 45 155 47Z"/>
+  <path id="check" d="M143 76L154 86Q165 71 173 63M119 122Q145 118 184 116"/>
+  <path id="rays" d="M27 84L14 76M288 85L303 79M251 26L256 15"/>
+  <path transform="translate(42 45) scale(.86)" d="M-17 1Q-6 0 0-16Q1-5 14 0Q3 3 0 17Q-4 4-17 1Z"/>
+  <path transform="translate(273 49) scale(.7)" d="M-17 1Q-6 0 0-16Q1-5 14 0Q3 3 0 17Q-4 4-17 1Z"/>
+</svg>

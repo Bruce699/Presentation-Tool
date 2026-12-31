@@ -1,7 +1,7 @@
 import type { Presentation } from '../../engine/types'
 import { GoogleStoreSlide } from './GoogleStoreSlide'
 import { buyerScenes } from './BuyerSequence'
-import { PhotoSlide } from './PhotoSlide'
+import { HeadingSlide, headingScenes, PhotoSlide } from './PhotoSlide'
 
 const smartNav: Presentation = {
   slug: 'google-smart-nav',
@@ -34,6 +34,7 @@ const smartNav: Presentation = {
     { id: 'intent-pill', group: 'sf-photo', title: 'Smart navigation', component: PhotoSlide },
     { id: 'intent-store', group: 'sf-photo', title: 'Smart navigation on Google Store', component: PhotoSlide },
     ...buyerScenes.map(scene => ({ ...scene, group: 'sf-photo', component: PhotoSlide })),
+    ...headingScenes.map(scene => ({ ...scene, group: 'sf-photo', component: HeadingSlide })),
   ],
 }
 

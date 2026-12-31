@@ -18,7 +18,7 @@ const links = {
   explore: 'https://store.google.com/?hl=',
 };
 
-const shortcutIcons = { student: 'school', audio: 'headphones', tradein: 'swap_horiz', compare: 'compare', fitness: 'exercise', connected: 'home', energy: 'eco', travel: 'flight', delivery: 'local_shipping', setup: 'settings', explore: 'explore', arrival: 'local_shipping', tradeinvalue: 'paid' };
+const shortcutIcons = { student: 'school', audio: 'headphones', tradein: 'swap_horiz', compare: 'compare', fitness: 'exercise', connected: 'home', energy: 'eco', travel: 'flight', delivery: 'local_shipping', setup: 'settings', explore: 'explore', arrival: 'local_shipping', tradeinvalue: 'mobile_check' };
 
 function makeShortcuts(language, entries) {
   return Object.fromEntries(Object.entries(entries).map(([id, [label, description]]) => [id, {
@@ -63,6 +63,8 @@ export const locales = {
       connected: ['つながるスマートホームへ', '一緒に使うとさらに便利なデバイスをご紹介します。'],
       energy: ['もっと快適で省エネな家に', '毎日の暮らしに役立つスマートホーム製品を探しましょう。'],
       travel: ['旅にぴったりのアイテム', '次の旅行で活躍するイヤホンやデバイスを探しましょう。'],
+      arrival: ['スマホはあと2日で届きます', '注文履歴から最新の配送状況を確認できます。'],
+      tradeinvalue: ['下取り額を確認', '今お使いのスマートフォンの下取り額を確認できます。'],
       delivery: ['注文の配送状況を確認', '注文履歴から最新の配送状況を確認できます。'],
       setup: ['新しい Pixel を設定', '使い始めるためのヒントやサポートをご案内します。'],
       explore: ['Google の最新製品を見る', '次のお気に入りのデバイスを見つけましょう。'],
@@ -99,6 +101,8 @@ export const locales = {
       connected: ['Ihr vernetztes Zuhause', 'Entdecken Sie Geräte, die zusammen noch mehr können.'],
       energy: ['Energieeffizienter wohnen', 'Praktische Geräte für ein smarteres Zuhause.'],
       travel: ['Alles für Ihre nächste Reise', 'Entdecken Sie Kopfhörer und Geräte für unterwegs.'],
+      arrival: ['Ihr Pixel kommt in 2 Tagen an', 'Prüfen Sie die Lieferung in Ihrem Bestellverlauf.'],
+      tradeinvalue: ['Eintauschwert prüfen', 'Erfahren Sie, was Ihr aktuelles Smartphone wert ist.'],
       delivery: ['Ihre Bestellung verfolgen', 'Prüfen Sie die Lieferung in Ihrem Bestellverlauf.'],
       setup: ['Ihr neues Pixel einrichten', 'Tipps und Unterstützung für den Einstieg.'],
       explore: ['Neuheiten von Google entdecken', 'Finden Sie Ihr nächstes Lieblingsgerät.'],

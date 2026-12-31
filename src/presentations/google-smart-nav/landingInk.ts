@@ -14,6 +14,8 @@ function maskLevels(mask: HTMLCanvasElement) {
     level.width = Math.ceil(mask.width / factor)
     level.height = Math.ceil(mask.height / factor)
     const ctx = level.getContext('2d')!
+    // Thin the ink progressively as it leaves focus, keeping the sharp mask intact.
+    ctx.globalAlpha = 1 - .46 * (1 - 1 / factor)
     ctx.filter = 'blur(1.68px)'
     ctx.drawImage(mask, 0, 0, level.width, level.height)
     levels.push(level)
@@ -74,11 +76,12 @@ export function landingInk(layer: HTMLElement, colors: string[], speed: number) 
   }
   const focus = new WeakMap<HTMLElement, {lens: LandingFocus, z: number}>()
   const targets = Array.from(layer.querySelectorAll<HTMLElement>(
-    '.smart-bar :is(.brand-button,.device-link > span,.more-button > span:first-child,.support-text)'
+    '.smart-bar :is(.brand-button,.device-link > span,.more-button > span:first-child,.nav-divider,.support-text)'
   ), label => {
     const canvas = document.createElement('canvas')
     canvas.className = 'landing-spectrum'
     const logo = label.querySelector('img')
+    const divider = label.matches('.nav-divider')
     label.append(canvas)
     const ctx = canvas.getContext('2d')!
     const mask = document.createElement('canvas')
@@ -104,6 +107,9 @@ export function landingInk(layer: HTMLElement, colors: string[], speed: number) 
       glyph.translate(pad, pad)
       if (logo) {
         if (logo.naturalWidth) glyph.drawImage(logo, 0, 0, w, h)
+      } else if (divider) {
+        glyph.roundRect(0, 0, w, h, w / 2)
+        glyph.fill()
       } else {
         const style = getComputedStyle(label)
         glyph.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`
@@ -125,7 +131,7 @@ export function landingInk(layer: HTMLElement, colors: string[], speed: number) 
   document.fonts.ready.then(() => { if (!disposed) targets.forEach(t => t.size()) })
   renderer.update({
     colors, speed, gradient:false, paused:false, intensity:1, glow:0,
-    inkPass(source) {
+    inkPass(source, seconds) {
       const unit = source.height / 48
       for (const [i, {target}] of targets.entries()) {
         const {node, canvas, levels, ctx, scratch, x, y} = target
@@ -138,9 +144,15 @@ export function landingInk(layer: HTMLElement, colors: string[], speed: number) 
           ctx.globalCompositeOperation = 'copy'
           ctx.drawImage(levels[0], 0, 0)
         }
-        const offset = (i % (targets.length / 2)) * 99
+        // Stable, uneven sampling keeps each reflection in sync with its label.
+        const index = i % (targets.length / 2)
+        const phase = index * 2.39996
+        const rate = 1.35 + .32 * Math.cos(phase)
+        const span = canvas.width / density * (.84 + .13 * Math.sin(phase))
+        const travel = 12 * Math.sin(rate * seconds + phase)
+        const offset = 24 + ((index * 137.51) % 480) + travel
         ctx.globalCompositeOperation = 'source-in'
-        ctx.drawImage(source, (offset + 2)*unit, 3*unit, canvas.width / density * unit, 42*unit, 0, 0, canvas.width, canvas.height)
+        ctx.drawImage(source, offset*unit, 3*unit, span * unit, 42*unit, 0, 0, canvas.width, canvas.height)
       }
       layer.classList.add('has-spectrum')
     }
@@ -158,6 +170,7 @@ export function landingInk(layer: HTMLElement, colors: string[], speed: number) 
   }
   return {
     dispose,
+    draw: renderer.drawInk,
     focus(node: HTMLElement, lens: LandingFocus, z: number) {
       focus.set(node, {lens, z})
     },

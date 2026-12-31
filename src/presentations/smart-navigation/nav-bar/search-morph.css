@@ -11,7 +11,8 @@
   border-radius: var(--dn-bar-corner-radius);
   transition:
     width var(--search-restore-bar-duration) var(--search-restore-bar-ease) var(--search-restore-bar-delay),
-    height var(--search-restore-bar-duration) var(--search-restore-bar-ease) var(--search-restore-bar-delay);
+    height var(--search-restore-bar-duration) var(--search-restore-bar-ease) var(--search-restore-bar-delay),
+    box-shadow var(--search-shadow-motion, 0s);
 }
 .search-morph-stage.is-active .search-morph-frame { overflow: hidden; }
 .search-morph-stage.is-search-open .search-morph-frame {
@@ -20,7 +21,8 @@
   height: var(--dn-bar-height);
   transition:
     width var(--search-bar-duration) var(--search-bar-ease) var(--search-bar-delay),
-    height var(--search-bar-duration) var(--search-bar-ease) var(--search-bar-delay);
+    height var(--search-bar-duration) var(--search-bar-ease) var(--search-bar-delay),
+    box-shadow var(--search-shadow-motion, 0s);
 }
 .search-morph-surface {
   position: absolute;

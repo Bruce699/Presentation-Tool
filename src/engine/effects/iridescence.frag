@@ -9,6 +9,7 @@ uniform float padding;
 uniform float lightOffset;
 uniform vec4 radii; // top left, top right, bottom right, bottom left
 uniform float time;
+uniform float shimmerShift;
 uniform float intensity;
 uniform float halo;
 uniform vec3 pigment[4];
@@ -95,6 +96,8 @@ void main() {
   float wide = smoothstep(3.27, 7., size.x / size.y);
   float span = mix(3.27, 5.15, wide);
   float u = (p.x + lightOffset) / size.y / span;
+  // Shift the reflections without moving the bar outline or its contents.
+  u += shimmerShift * (1. + .16 * sin(1.9*u + .74*t));
   float swell = sin(1.73*u + .68*t + .6);
   float ripple = cos(3.19*u - .93*t + 1.7);
   float across = u + wide * (.105*swell + .041*ripple);
@@ -186,9 +189,19 @@ void main() {
   }
   // Use the moving spectrum at full density for thin lettering.
   if (inkPass) {
-    vec3 saturated = mix(ink, pigment[3], .23 * arc);
-    saturated = pow(saturated, vec3(1.85, 2.15, 1.08)) * vec3(.86, .87, .98);
-    pixel = vec4(mix(saturated, vec3(1.), min(.24, a * .95 + .075 * glint)), 1.);
+    // Bend and soften the highlights so the glass reads as drifting light.
+    float phase = 2.85 * p.x / size.y + 1.12 * y - 5.1 * t + .36 * drift;
+    phase += .36 * sin(.43 * phase + .86 * t + y);
+    float ribbon = .5 + .5 * sin(phase);
+    vec3 deep = pow(pigment[0], vec3(1.65, 2.25, 1.05));
+    vec3 sky = mix(deep, pigment[1], ribbon);
+    vec3 tint = mix(sky, mix(ink, pigment[3], .15 * arc), .17);
+    float sheen = smoothstep(.38, 1., sin(phase + .65 + .65 * y));
+    // Ease into clear glass over a broad shoulder without a hard white band.
+    float crest = ribbon * ribbon * ribbon;
+    vec3 lit = mix(tint, vec3(1.), .09 * ribbon * glint + .14 * sheen);
+    pixel = vec4(mix(lit, vec3(.97, .995, 1.), .82 * crest),
+                 mix(.82 - .22 * ribbon + .04 * sheen, .32, crest));
     return;
   }
   // Paint the backing on the mesh so the lower edge can reveal the page.

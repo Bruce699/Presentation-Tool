@@ -17,6 +17,10 @@ export type IridescenceProps = {
   intensity?: number
   glow?: number
   speed?: number
+  /** Offset the glass highlights in seconds without retiming the camera or ripples. */
+  shimmerOffset?: number
+  /** Horizontal phase of the moving light field. */
+  shimmerShift?: number
   /** Diagonal starting fill, blended into glass by --glass-mix. */
   morphFrom?: [string, string]
   camera?: SurfaceCamera
@@ -31,7 +35,7 @@ export type IridescenceProps = {
  * This layer has no layout or pointer footprint. Keep overflow visible for the halo.
  */
 export function Iridescence({
-  colors = glassPalette, gradient = false, mode = 'glass', radius, speed = 1, intensity = 1,
+  colors = glassPalette, gradient = false, mode = 'glass', radius, speed = 1, shimmerOffset = 0, shimmerShift = 0, intensity = 1,
   glow = 1, camera, morphFrom, ripples, paused = false, foreground = false,
 }: IridescenceProps) {
   const canvas = useRef<HTMLCanvasElement>(null)
@@ -46,7 +50,7 @@ export function Iridescence({
     return () => renderer.current?.dispose()
   }, [])
   useLayoutEffect(() => {
-    renderer.current?.update({ colors: palette, gradient, speed, intensity, glow, paused, ripples, morphFrom, camera })
+    renderer.current?.update({ colors: palette, gradient, speed, shimmerOffset, shimmerShift, intensity, glow, paused, ripples, morphFrom, camera })
   })
 
   return (

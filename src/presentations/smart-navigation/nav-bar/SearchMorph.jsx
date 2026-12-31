@@ -53,7 +53,8 @@ export function SearchMorph({ surface, code, label, prompt, supportLabel, suppor
     const searchRect = bar.querySelector('.utility-search .utility-button')?.getBoundingClientRect();
     const next = {
       width: stage.getBoundingClientRect().width / zoom,
-      height: barRect.height / zoom,
+      // A tilted bar's screen bounds include its diagonal span.
+      height: bar.offsetHeight,
       brandLeft: brandRect?.width ? (brandRect.left - barRect.left) / zoom : 16,
       brandY: brandRect?.height ? (brandRect.top + brandRect.height / 2 - barRect.top) / zoom : 30,
       brandWidth: brandRect?.width ? brandRect.width / zoom : 32,

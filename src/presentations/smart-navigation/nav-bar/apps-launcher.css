@@ -1,0 +1,66 @@
+.app .smart-bar .popover.ecosystem-popover {
+  right: -40px;
+  width: 344px;
+  top: calc(100% + 16px);
+  border: none;
+  border-radius: 28px;
+  padding: 0;
+  background: #e9eef6;
+  overflow: hidden;
+  box-shadow: 0 2px 6px #0003, 0 8px 22px #0002;
+}
+.apps-launcher {
+  max-height: 352px;
+  padding: 8px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #c6ccd3 transparent;
+  color: #202124;
+  font: 400 14px/20px 'Google Sans', sans-serif;
+  letter-spacing: normal;
+}
+.apps-favorites {
+  border-radius: 24px;
+  margin-bottom: 16px;
+  padding: 10px 2px;
+  background: #f8fafd;
+}
+.apps-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 12px 8px 17px;
+  font: 500 20px/28px 'Google Sans', sans-serif;
+  color: #444746;
+}
+.apps-launcher .apps-heading button {
+  background: #d3e3fd;
+  border-radius: 24px;
+  width: 56px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+}
+.apps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.apps-grid > :is(a, button) {
+  height: 91px;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  row-gap: 10px;
+  border-radius: 18px;
+}
+.apps-grid > :is(a, button):hover, .apps-heading button:hover { background: #e1ebfc; }
+.apps-grid > :is(a, button) > span {
+  width: 40px;
+  height: 40px;
+  background-image: url('./launcher-icons.png');
+  background-size: 403px 666px;
+  border-radius: 10px;
+  background-repeat: no-repeat;
+}
+.apps-grid button[aria-pressed=true] { background: #d3e3fd; }
